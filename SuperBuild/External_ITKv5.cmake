@@ -58,7 +58,7 @@ if(NOT DEFINED ITK_DIR AND NOT ${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj})
 
   ExternalProject_SetIfNotDefined(
     ${CMAKE_PROJECT_NAME}_${proj}_GIT_TAG
-    4c49df934c316ff87dbbd971b89e63df6bbd1836 # v5.4.7
+    f3471840064a70ff5cbf31ec2915d3b6c040563a # v5.4.8
     QUIET
     )
 

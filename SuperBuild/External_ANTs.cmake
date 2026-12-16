@@ -172,7 +172,7 @@ ExternalProject_SetIfNotDefined(
 
 ExternalProject_SetIfNotDefined(
   ${CMAKE_PROJECT_NAME}_${proj}_GIT_TAG
-  dcdaf4212df415b089b09b8b6b0a2560c57af546 # ANTsX/ANTs main 2026-10-30
+  233deb2c392d424c32a82db773b0893d4d794a50 # ANTsX/ANTs main 2026-12-14
   QUIET
   )
 

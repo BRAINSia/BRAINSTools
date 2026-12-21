@@ -649,7 +649,7 @@ DWIDICOMConverterBase::TryExtractSupp49DWIData()
   }
 
   // Only commit results if we successfully read all volumes.
-  this->m_BValues = bValues;
-  this->m_DiffusionVectors = diffusionVectors;
+  this->m_BValues = std::move(bValues);
+  this->m_DiffusionVectors = std::move(diffusionVectors);
   return true;
 }

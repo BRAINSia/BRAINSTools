@@ -176,9 +176,9 @@ main(int argc, char * argv[])
     for (ImageList::const_iterator it = inputLabelVolumes.begin(); it != inputLabelVolumes.end();
          ++it, ++xfrmIt, ++nameIt)
     {
-      USImageType::Pointer current = (*it);
+      const USImageType::Pointer & current = (*it);
 
-      itk::TransformFileReader::TransformPointer curTransformBase = (*xfrmIt);
+      const itk::TransformFileReader::TransformPointer & curTransformBase = (*xfrmIt);
 
       using ResampleFilterType = itk::ResampleImageFilter<USImageType, USImageType, double>;
 

@@ -119,7 +119,7 @@ protected:
 
 TEST_P(LocaleIndependenceTest, ParseDotDecimalUnderCommaLocale)
 {
-  const std::string name = GetParam();
+  const std::string & name = GetParam();
   try
   {
     std::locale::global(std::locale(name.c_str()));

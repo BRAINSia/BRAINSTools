@@ -92,8 +92,8 @@ compareRowColumn(const DataVector & data1,
   {
     for (size_t i = 0; i < linesToCompare; ++i)
     {
-      std::vector<double> row1 = data1[i];
-      std::vector<double> row2 = data2[i];
+      const std::vector<double>& row1 = data1[i];
+      const std::vector<double>& row2 = data2[i];
       const size_t        column = row1.size();
       if (column != row2.size())
       {

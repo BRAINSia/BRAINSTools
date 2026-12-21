@@ -472,7 +472,7 @@ main(int argc, char * argv[])
         H5::FloatType dataType(H5::PredType::NATIVE_DOUBLE);
 
         std::string matName(groupName);
-        matName += "/";
+        matName += '/';
         matName += lit->first;
 
         H5::DataSet dataset = output.createDataSet(matName, dataType, dataspace);

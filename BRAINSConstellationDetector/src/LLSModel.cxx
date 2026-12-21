@@ -106,7 +106,7 @@ LLSModel ::Write()
     for (auto & m_LLSMean : this->m_LLSMeans)
     {
       std::string curVecName(LLSModel::m_LLSMeansGroupName);
-      curVecName += "/";
+      curVecName += '/';
       curVecName += m_LLSMean.first;
       this->WriteVector(curVecName, m_LLSMean.second);
     }
@@ -115,7 +115,7 @@ LLSModel ::Write()
     for (auto & m_LLSMatrice : this->m_LLSMatrices)
     {
       std::string curMatName(LLSModel::m_LLSMatricesGroupName);
-      curMatName += "/";
+      curMatName += '/';
       curMatName += m_LLSMatrice.first;
       this->WriteMatrix(curMatName, m_LLSMatrice.second);
     }
@@ -124,7 +124,7 @@ LLSModel ::Write()
     for (auto & it : this->m_LLSSearchRadii)
     {
       std::string curRadiusName(LLSModel::m_LLSSearchRadiiGroupName);
-      curRadiusName += "/";
+      curRadiusName += '/';
       curRadiusName += it.first;
       this->WriteScalar(curRadiusName, it.second);
     }
@@ -281,7 +281,7 @@ LLSModel ::Read()
     {
       const std::string LLSMeanName = MeansGroup.getObjnameByIdx(i);
       std::string       curVecName(LLSModel::m_LLSMeansGroupName);
-      curVecName += "/";
+      curVecName += '/';
       curVecName += LLSMeanName;
       this->m_LLSMeans[LLSMeanName] = this->ReadVector(curVecName);
     }
@@ -293,7 +293,7 @@ LLSModel ::Read()
     {
       const std::string LLSMatrixName = MatricesGroup.getObjnameByIdx(i);
       std::string       curMatName(LLSModel::m_LLSMatricesGroupName);
-      curMatName += "/";
+      curMatName += '/';
       curMatName += LLSMatrixName;
       this->m_LLSMatrices[LLSMatrixName] = this->ReadMatrix(curMatName);
     }
@@ -305,7 +305,7 @@ LLSModel ::Read()
     {
       const std::string SearchRadiusName = SearchRadiiGroup.getObjnameByIdx(i);
       std::string       curRadiusName(LLSModel::m_LLSSearchRadiiGroupName);
-      curRadiusName += "/";
+      curRadiusName += '/';
       curRadiusName += SearchRadiusName;
       this->m_LLSSearchRadii[SearchRadiusName] = this->ReadScalar(curRadiusName);
     }

@@ -301,7 +301,7 @@ main(int argc, char * argv[])
     {
       if (dir > 0)
       {
-        NrrdValue += " ";
+        NrrdValue += ' ';
       }
       NrrdValue += doubleConvert(curGradientDirection[dir]);
     }

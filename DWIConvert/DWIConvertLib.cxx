@@ -146,7 +146,7 @@ DWIConvert::write(const std::string & outputVolume)
       if (!outputVolumeHeaderName.empty())
       {
         outputVolumeHeaderName = m_outputDirectory;
-        outputVolumeHeaderName += "/";
+        outputVolumeHeaderName += '/';
         outputVolumeHeaderName += m_outputVolume;
       }
     }

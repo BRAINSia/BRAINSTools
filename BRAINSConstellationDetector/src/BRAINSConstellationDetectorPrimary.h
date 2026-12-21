@@ -45,6 +45,7 @@
 #include <fstream>
 #include <cstring>
 #include <map>
+#include <utility>
 
 class BRAINSConstellationDetectorPrimary
 {
@@ -277,7 +278,7 @@ public:
   void
   SetRescaleIntensitiesOutputRange(std::vector<int> rescaleIntensitiesOutputRange)
   {
-    this->m_rescaleIntensitiesOutputRange = rescaleIntensitiesOutputRange;
+    this->m_rescaleIntensitiesOutputRange = std::move(rescaleIntensitiesOutputRange);
   }
 
 

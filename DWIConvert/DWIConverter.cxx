@@ -311,8 +311,8 @@ DWIConverter::ReadGradientInformation(const std::string & inputBValues,
       BVecs[i].normalize(); // Ensure that they are unit vectors as required FSL.
     }
   }
-  this->m_DiffusionVectors = BVecs;
-  this->m_BValues = BVals;
+  this->m_DiffusionVectors = std::move(BVecs);
+  this->m_BValues = std::move(BVals);
 }
 
 void

@@ -68,23 +68,23 @@ PrintInfo(ReaderType reader, WriterType writer)
   ImageIOBaseType::Pointer imageIOBaseIn = reader->GetModifiableImageIO();
   ImageIORegionType        iORegionIn = imageIOBaseIn->GetIORegion();
 
-  const char * fileNameIn = imageIOBaseIn->GetFileName();
-  std::string  pixelTypeIn = imageIOBaseIn->GetPixelTypeAsString(imageIOBaseIn->GetPixelType());
-  unsigned int nocIn = imageIOBaseIn->GetNumberOfComponents();
-  std::string  componentTypeIn = imageIOBaseIn->GetComponentTypeAsString(imageIOBaseIn->GetComponentType());
-  unsigned int dimensionIn = imageIOBaseIn->GetNumberOfDimensions();
-  SizeType     sizeIn = iORegionIn.GetSize();
+  const char *     fileNameIn = imageIOBaseIn->GetFileName();
+  std::string      pixelTypeIn = imageIOBaseIn->GetPixelTypeAsString(imageIOBaseIn->GetPixelType());
+  unsigned int     nocIn = imageIOBaseIn->GetNumberOfComponents();
+  std::string      componentTypeIn = imageIOBaseIn->GetComponentTypeAsString(imageIOBaseIn->GetComponentType());
+  unsigned int     dimensionIn = imageIOBaseIn->GetNumberOfDimensions();
+  const SizeType & sizeIn = iORegionIn.GetSize();
 
   /**  Get  IOBase of  the  writer and extract information.  */
   ImageIOBaseType::Pointer imageIOBaseOut = writer->GetModifiableImageIO();
   ImageIORegionType        iORegionOut = imageIOBaseOut->GetIORegion();
 
-  const char * fileNameOut = imageIOBaseOut->GetFileName();
-  std::string  pixelTypeOut = imageIOBaseOut->GetPixelTypeAsString(imageIOBaseOut->GetPixelType());
-  unsigned int nocOut = imageIOBaseOut->GetNumberOfComponents();
-  std::string  componentTypeOut = imageIOBaseOut->GetComponentTypeAsString(imageIOBaseOut->GetComponentType());
-  unsigned int dimensionOut = imageIOBaseOut->GetNumberOfDimensions();
-  SizeType     sizeOut = iORegionOut.GetSize();
+  const char *     fileNameOut = imageIOBaseOut->GetFileName();
+  std::string      pixelTypeOut = imageIOBaseOut->GetPixelTypeAsString(imageIOBaseOut->GetPixelType());
+  unsigned int     nocOut = imageIOBaseOut->GetNumberOfComponents();
+  std::string      componentTypeOut = imageIOBaseOut->GetComponentTypeAsString(imageIOBaseOut->GetComponentType());
+  unsigned int     dimensionOut = imageIOBaseOut->GetNumberOfDimensions();
+  const SizeType & sizeOut = iORegionOut.GetSize();
 
   /** Print information. */
   std::cout << "Information about the input image \"" << fileNameIn << "\":" << std::endl;

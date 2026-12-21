@@ -243,7 +243,8 @@ if(USE_ITKMatlabIO)
 endif()
 
 # Windows has no rpath: executables must sit beside the SEM <Tool>Lib.dll files.
-if(WIN32)
+# A host project (3D Slicer) loads every executable in that directory as a CLI module.
+if(WIN32 AND CMAKE_PROJECT_NAME STREQUAL "BRAINSTools")
   function(brainstools_runtime_dir_to_bin dir)
     get_property(_targets DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
     foreach(_t IN LISTS _targets)

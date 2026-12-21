@@ -29,7 +29,7 @@ class DWIConvert
 {
 public:
   DWIConvert();
-  DWIConvert(std::string inputVolume, std::string outputVolume = "");
+  DWIConvert(const std::string & inputVolume, const std::string & outputVolume = "");
   ~DWIConvert();
 
   int

@@ -27,14 +27,14 @@
  */
 template <typename InputImageType, typename OutputImageType>
 typename OutputImageType::Pointer
-brains_intensity_normalize_quantiles(typename InputImageType::Pointer input_image,
-                                     const double                     lowerPercentile,
-                                     const double                     upperPercentile,
-                                     const double                     lowerOutputIntensity,
-                                     const double                     upperOutputIntensity,
-                                     const bool                       clip,
-                                     const bool                       relative,
-                                     const bool                       print_diagnostics = false)
+brains_intensity_normalize_quantiles(const typename InputImageType::Pointer & input_image,
+                                     const double                             lowerPercentile,
+                                     const double                             upperPercentile,
+                                     const double                             lowerOutputIntensity,
+                                     const double                             upperOutputIntensity,
+                                     const bool                               clip,
+                                     const bool                               relative,
+                                     const bool                               print_diagnostics = false)
 {
   // input validation
   if (lowerPercentile >= upperPercentile)

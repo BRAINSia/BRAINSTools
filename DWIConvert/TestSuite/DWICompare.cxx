@@ -45,7 +45,8 @@ namespace
 
 template <typename ImageType>
 bool
-TestIfInformationIsDifferent(typename ImageType::ConstPointer first, typename ImageType::ConstPointer second)
+TestIfInformationIsDifferent(const typename ImageType::ConstPointer & first,
+                             const typename ImageType::ConstPointer & second)
 {
   bool failureStatus = false;
   {

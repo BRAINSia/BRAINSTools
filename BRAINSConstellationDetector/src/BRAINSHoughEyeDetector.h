@@ -237,7 +237,7 @@ protected:
 
 private:
   OutputImagePointer
-  MakeROICandiadteRegion(InputImageConstPointer image, float min_si = -52., float max_si = +52.);
+  MakeROICandiadteRegion(const InputImageConstPointer & image, float min_si = -52., float max_si = +52.);
 };
 } // end namespace itk
 

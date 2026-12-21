@@ -188,91 +188,91 @@ public:
   void
   SetInputTemplateModel(std::string inputTemplateModel)
   {
-    this->m_inputTemplateModel = inputTemplateModel;
+    this->m_inputTemplateModel = std::move(inputTemplateModel);
   }
 
   void
   SetLLSModel(std::string llsModel)
   {
-    this->m_llsModel = llsModel;
+    this->m_llsModel = std::move(llsModel);
   }
 
   void
   SetInputVolume(std::string inputVolume)
   {
-    this->m_inputVolume = inputVolume;
+    this->m_inputVolume = std::move(inputVolume);
   }
 
   void
   SetOutputVolume(std::string outputVolume)
   {
-    this->m_outputVolume = outputVolume;
+    this->m_outputVolume = std::move(outputVolume);
   }
 
   void
   SetOutputResampledVolume(std::string outputResampledVolume)
   {
-    this->m_outputResampledVolume = outputResampledVolume;
+    this->m_outputResampledVolume = std::move(outputResampledVolume);
   }
 
   void
   SetOutputTransform(std::string outputTransform)
   {
-    this->m_outputTransform = outputTransform;
+    this->m_outputTransform = std::move(outputTransform);
   }
 
   void
   SetOutputLandmarksInInputSpace(std::string outputLandmarksInInputSpace)
   {
-    this->m_outputLandmarksInInputSpace = outputLandmarksInInputSpace;
+    this->m_outputLandmarksInInputSpace = std::move(outputLandmarksInInputSpace);
   }
 
   void
   SetOutputLandmarksInACPCAlignedSpace(std::string outputLandmarksInACPCAlignedSpace)
   {
-    this->m_outputLandmarksInACPCAlignedSpace = outputLandmarksInACPCAlignedSpace;
+    this->m_outputLandmarksInACPCAlignedSpace = std::move(outputLandmarksInACPCAlignedSpace);
   }
 
   void
   SetOutputMRML(std::string outputMRML)
   {
-    this->m_outputMRML = outputMRML;
+    this->m_outputMRML = std::move(outputMRML);
   }
 
   void
   SetOutputVerificationScript(std::string outputVerificationScript)
   {
-    this->m_outputVerificationScript = outputVerificationScript;
+    this->m_outputVerificationScript = std::move(outputVerificationScript);
   }
 
   void
   SetOutputUntransformedClippedVolume(std::string outputUntransformedClippedVolume)
   {
-    this->m_outputUntransformedClippedVolume = outputUntransformedClippedVolume;
+    this->m_outputUntransformedClippedVolume = std::move(outputUntransformedClippedVolume);
   }
 
   void
   SetInputLandmarksEMSP(std::string inputLandmarksEMSP)
   {
-    this->orig_lmks_filename = inputLandmarksEMSP;
+    this->orig_lmks_filename = std::move(inputLandmarksEMSP);
   }
 
   void
   SetWriteBranded2DImage(std::string writeBranded2DImage)
   {
-    this->m_writeBranded2DImage = writeBranded2DImage;
+    this->m_writeBranded2DImage = std::move(writeBranded2DImage);
   }
 
   void
   SetBackgroundFillValueString(std::string backgroundFillValueString)
   {
-    this->m_backgroundFillValueString = backgroundFillValueString;
+    this->m_backgroundFillValueString = std::move(backgroundFillValueString);
   }
 
   void
   SetInterpolationMode(std::string interpolationMode)
   {
-    this->m_interpolationMode = interpolationMode;
+    this->m_interpolationMode = std::move(interpolationMode);
   }
 
   void
@@ -309,7 +309,7 @@ public:
   void
   SetResultsDir(std::string resultsDir)
   {
-    this->m_resultsDir = resultsDir;
+    this->m_resultsDir = std::move(resultsDir);
   }
 
   const LandmarksMapType &

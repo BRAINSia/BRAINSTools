@@ -61,7 +61,7 @@
 
 template <typename TImageType>
 void
-AdaptOriginAndDirection(typename TImageType::Pointer image)
+AdaptOriginAndDirection(const typename TImageType::Pointer & image)
 {
   typename TImageType::DirectionType imageDir = image->GetDirection();
   typename TImageType::PointType     origin = image->GetOrigin();

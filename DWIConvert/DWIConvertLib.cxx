@@ -31,7 +31,7 @@ DWIConvert::DWIConvert()
 
 {}
 
-DWIConvert::DWIConvert(std::string inputVolume, std::string outputVolume)
+DWIConvert::DWIConvert(const std::string & inputVolume, const std::string & outputVolume)
   : DWIConvert()
 {
   SetInputFileName(inputVolume);

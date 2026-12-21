@@ -195,9 +195,9 @@ BRAINSHoughEyeDetector<TInputImage, TOutputImage>::BRAINSHoughEyeDetector()
 
 template <typename TInputImage, typename TOutputImage>
 typename BRAINSHoughEyeDetector<TInputImage, TOutputImage>::OutputImagePointer
-BRAINSHoughEyeDetector<TInputImage, TOutputImage>::MakeROICandiadteRegion(InputImageConstPointer image,
-                                                                          float                  min_si,
-                                                                          float                  max_si)
+BRAINSHoughEyeDetector<TInputImage, TOutputImage>::MakeROICandiadteRegion(const InputImageConstPointer & image,
+                                                                          float                          min_si,
+                                                                          float                          max_si)
 {
   // Eye width in degrees~=15
   static constexpr float min_width_degrees = 5.0F;

@@ -305,9 +305,9 @@ extractArray(const LinearInterpolatorType::Pointer &                        imIn
 #include <itkOtsuMultipleThresholdsCalculator.h>
 template <typename SImageType>
 void
-ImageMinMax(typename SImageType::Pointer     image,
-            typename SImageType::PixelType * imageMin,
-            typename SImageType::PixelType * imageMax)
+ImageMinMax(const typename SImageType::Pointer & image,
+            typename SImageType::PixelType *     imageMin,
+            typename SImageType::PixelType *     imageMax)
 {
   auto minmaxFilter = itk::MinimumMaximumImageFilter<SImageType>::New();
   minmaxFilter->SetInput(image);

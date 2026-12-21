@@ -111,7 +111,7 @@ Eigen_Value(const TMatrix & M)
 }
 
 TMatrix
-Tensor2Matrix(TVector ADCe)
+Tensor2Matrix(const TVector & ADCe)
 {
   TMatrix M(3, 3);
 
@@ -162,7 +162,7 @@ Tensor2Matrix(itk::FixedArray<double, 6> ADCe)
 }
 
 TVector
-DD(TVector ADC1, TVector ADC2)
+DD(const TVector & ADC1, const TVector & ADC2)
 {
   TVector temp(2, 0);
 
@@ -193,7 +193,7 @@ DD(TVector ADC1, TVector ADC2)
 }
 
 float
-CI(TVector ADC1, TVector ADC2)
+CI(const TVector & ADC1, const TVector & ADC2)
 {
   TVector     temp = DD(ADC1, ADC2);
   const float result = (temp(0) - temp(1)) / temp(0);

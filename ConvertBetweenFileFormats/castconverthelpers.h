@@ -57,7 +57,7 @@
 /** Print image information from the reader and the writer. */
 template <typename ReaderType, typename WriterType>
 void
-PrintInfo(ReaderType reader, WriterType writer)
+PrintInfo(const ReaderType & reader, const WriterType & writer)
 {
   /** Typedef's. */
   using ImageIOBaseType = itk::ImageIOBase;

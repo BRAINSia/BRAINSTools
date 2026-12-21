@@ -91,7 +91,7 @@ ImageType::Pointer
 MixtureOptimizer(ImageType::Pointer &     firstImage,
                  ImageType::Pointer &     secondImage,
                  MaskImageType::Pointer & maskImage,
-                 std::string              outputWeightsFile)
+                 const std::string &      outputWeightsFile)
 {
   using MixtureStatisticCostFunctionType = itk::MixtureStatisticCostFunction<ImageType, ImageType>;
   auto twoByTwoCostFunction = MixtureStatisticCostFunctionType::New();
@@ -190,15 +190,15 @@ void
 GenerateBrainVolume(ImageType::Pointer &     firstImage,
                     ImageType::Pointer &     secondImage,
                     MaskImageType::Pointer & maskImage,
-                    std::string              inputMaskVolume,
+                    const std::string &      inputMaskVolume,
                     double                   lowerThresholdFactor,
                     double                   upperThresholdFactor,
                     std::vector<int>         boundingBoxSize,
                     std::vector<int>         boundingBoxStart,
                     // std::vector<int> seed,
-                    std::string outputVolume,
+                    const std::string & outputVolume,
                     //  std::string outputMask,
-                    std::string              outputWeightsFile,
+                    const std::string &      outputWeightsFile,
                     MaskImageType::Pointer & resultImage)
 {
   /* ------------------------------------------------------------------------------------

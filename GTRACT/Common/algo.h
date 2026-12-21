@@ -61,7 +61,7 @@ extern GTRACT_COMMON_EXPORT TVector
 Eigen_Value(const TMatrix & M);
 
 extern GTRACT_COMMON_EXPORT TMatrix
-Tensor2Matrix(TVector ADCe);
+Tensor2Matrix(const TVector & ADCe);
 
 extern GTRACT_COMMON_EXPORT TMatrix
 Tensor2Matrix(itk::FixedArray<float, 6> ADCe);
@@ -79,10 +79,10 @@ extern GTRACT_COMMON_EXPORT float
 VR(TVector eig);
 
 extern GTRACT_COMMON_EXPORT TVector
-DD(TVector ADC1, TVector ADC2);
+DD(const TVector & ADC1, const TVector & ADC2);
 
 extern GTRACT_COMMON_EXPORT float
-CI(TVector ADC1, TVector ADC2);
+CI(const TVector & ADC1, const TVector & ADC2);
 
 extern GTRACT_COMMON_EXPORT float
 LI(const TVector & ADC1, const TVector & ADC2);

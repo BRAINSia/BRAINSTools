@@ -39,6 +39,7 @@ TEST(BRAINSInitializedControlPoints, WrongPermuteOrderSizeReturnsFailure)
                                  "--permuteOrder",
                                  "0,1" };
   std::vector<char *>      argv;
+  argv.reserve(args.size() + 1);
   for (auto & a : args)
   {
     argv.push_back(a.data());

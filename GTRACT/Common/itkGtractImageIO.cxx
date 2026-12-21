@@ -40,6 +40,7 @@
 #include "itkGtractImageIO.h"
 
 #include <iostream>
+#include <utility>
 
 namespace itk
 {
@@ -54,7 +55,7 @@ GtractImageIO::SetDicomDirectory(char * dicomDir)
 void
 GtractImageIO::SetDicomDirectory(std::string dicomDir)
 {
-  m_DicomDirectory = dicomDir;
+  m_DicomDirectory = std::move(dicomDir);
 }
 
 void
@@ -66,7 +67,7 @@ GtractImageIO::SetFileName(char * fileName)
 void
 GtractImageIO::SetFileName(std::string fileName)
 {
-  m_FileName = fileName;
+  m_FileName = std::move(fileName);
 }
 
 void
@@ -78,7 +79,7 @@ GtractImageIO::SetDicomSeriesUID(char * UID)
 void
 GtractImageIO::SetDicomSeriesUID(std::string UID)
 {
-  m_DicomSeriesUID = UID;
+  m_DicomSeriesUID = std::move(UID);
 }
 
 void

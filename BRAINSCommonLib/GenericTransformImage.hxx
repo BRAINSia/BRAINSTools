@@ -28,13 +28,13 @@
 template <typename InputImageType, typename OutputImageType>
 typename OutputImageType::Pointer
 TransformResample(
-  typename InputImageType::ConstPointer                                 inputImage,
-  typename itk::ImageBase<InputImageType::ImageDimension>::ConstPointer ReferenceImage,
-  const typename InputImageType::PixelType                              defaultValue,
-  typename itk::InterpolateImageFunction<
+  const typename InputImageType::ConstPointer &                                 inputImage,
+  const typename itk::ImageBase<InputImageType::ImageDimension>::ConstPointer & ReferenceImage,
+  const typename InputImageType::PixelType                                      defaultValue,
+  const typename itk::InterpolateImageFunction<
     InputImageType,
-    typename itk::NumericTraits<typename InputImageType::PixelType>::RealType>::Pointer interp,
-  typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer
+    typename itk::NumericTraits<typename InputImageType::PixelType>::RealType>::Pointer & interp,
+  const typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer &
     transform)
 {
   using ResampleImageFilter = typename itk::ResampleImageFilter<InputImageType, OutputImageType>;
@@ -168,7 +168,7 @@ template <typename InputImageType, typename OutputImageType>
 typename OutputImageType::Pointer
 DoResampleInPlace(
   const InputImageType * const PrincipalOperandImage,
-  typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer
+  const typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer &
     genericTransform)
 {
   using VersorRigid3DTransformType = itk::VersorRigid3DTransform<double>;
@@ -277,7 +277,7 @@ local_ConvertToDistanceMap(const InputImageType * const         OperandImage,
 
 template <typename OutputImageType, typename DistanceMapImageType>
 typename OutputImageType::Pointer
-local_FromDistanceMap(typename DistanceMapImageType::Pointer                        TransformedImage,
+local_FromDistanceMap(const typename DistanceMapImageType::Pointer &                TransformedImage,
                       const itk::ImageBase<OutputImageType::ImageDimension> * const ReferenceImage)
 {
   // A special case for dealing with binary images
@@ -410,7 +410,7 @@ typename InputImageType::Pointer
 SimpleGenericTransformImage(
   const InputImageType * const                                 OperandImage,
   const itk::ImageBase<InputImageType::ImageDimension> * const ReferenceImage,
-  typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer
+  const typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer &
                                      genericTransform,
   typename InputImageType::PixelType suggestedDefaultValue, // NOTE: This is ignored in the case of binary image!
   const std::string &                interpolationMode,

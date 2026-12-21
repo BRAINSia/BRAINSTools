@@ -106,14 +106,14 @@ constexpr signed short MAX_IMAGE_OUTPUT_VALUE = 4096;
  * * * * */
 template <typename ImageType, typename LabelImageType>
 typename ImageType::Pointer
-StandardizeMaskIntensity(typename ImageType::Pointer         image,
-                         typename LabelImageType::Pointer    mask,
-                         const double                        lFract,
-                         const double                        uFract,
-                         const typename ImageType::PixelType lowerPeggedValue,
-                         const typename ImageType::PixelType upperPeggedValue,
-                         const typename ImageType::PixelType clipMin,
-                         const typename ImageType::PixelType clipMax)
+StandardizeMaskIntensity(const typename ImageType::Pointer &      image,
+                         const typename LabelImageType::Pointer & mask,
+                         const double                             lFract,
+                         const double                             uFract,
+                         const typename ImageType::PixelType      lowerPeggedValue,
+                         const typename ImageType::PixelType      upperPeggedValue,
+                         const typename ImageType::PixelType      clipMin,
+                         const typename ImageType::PixelType      clipMax)
 {
   // the asserts, if you want them, go like this:
   // ImageType::PixelType is scalar.

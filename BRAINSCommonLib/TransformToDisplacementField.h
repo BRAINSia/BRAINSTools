@@ -30,7 +30,7 @@
 template <typename DisplacementFieldPointerType, typename TransformPointerType>
 DisplacementFieldPointerType
 TransformToDisplacementField(itk::ImageBase<DisplacementFieldPointerType::ObjectType::ImageDimension> * templateImage,
-                             TransformPointerType                                                       xfrm)
+                             const TransformPointerType &                                               xfrm)
 {
   using OutputType = typename DisplacementFieldPointerType::ObjectType;
   using TodefType = typename itk::TransformToDisplacementFieldFilter<OutputType, double>;

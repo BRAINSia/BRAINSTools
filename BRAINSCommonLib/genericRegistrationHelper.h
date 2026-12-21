@@ -68,6 +68,7 @@
 #include "itkIO.h"
 
 #include <cstdio>
+#include <utility>
 
 enum
 {
@@ -84,10 +85,10 @@ namespace BRAINSFit
 {
 template <typename JointPDFType>
 void
-MakeDebugJointHistogram(const std::string &                  debugOutputDirectory,
-                        const typename JointPDFType::Pointer myHistogram,
-                        const int                            globalIteration,
-                        const int                            currentIteration)
+MakeDebugJointHistogram(const std::string &                    debugOutputDirectory,
+                        const typename JointPDFType::Pointer & myHistogram,
+                        const int                              globalIteration,
+                        const int                              currentIteration)
 {
   std::stringstream fn("");
 
@@ -192,13 +193,13 @@ public:
   void
   SetFixedImage(typename TImage::Pointer fixed)
   {
-    m_FixedImage = fixed;
+    m_FixedImage = std::move(fixed);
   }
 
   void
   SetMovingImage(typename TImage::Pointer moving)
   {
-    m_MovingImage = moving;
+    m_MovingImage = std::move(moving);
   }
 
   void
@@ -334,7 +335,7 @@ public:
   }
 
   void
-  SetMetricObject(typename MattesMutualInformationMetricType::Pointer metric_Object)
+  SetMetricObject(const typename MattesMutualInformationMetricType::Pointer & metric_Object)
   {
     // NOTE:  Returns NULL if not MattesMutualInformationImageToImageMetric
     this->m_ObserverCostMetricObject = dynamic_cast<MattesMutualInformationMetricType *>(metric_Object.GetPointer());
@@ -447,31 +448,31 @@ public:
 
   /** Set/Get the Fixed image. */
   void
-  SetFixedImage(FixedImagePointer fixedImage);
+  SetFixedImage(const FixedImagePointer & fixedImage);
 
   itkGetConstObjectMacro(FixedImage, FixedImageType);
 
   /** Set/Get the Fixed image2. */
   void
-  SetFixedImage2(FixedImagePointer fixedImage2);
+  SetFixedImage2(const FixedImagePointer & fixedImage2);
 
   itkGetConstObjectMacro(FixedImage2, FixedImageType);
 
   /** Set/Get the Moving image. */
   void
-  SetMovingImage(MovingImagePointer movingImage);
+  SetMovingImage(const MovingImagePointer & movingImage);
 
   itkGetConstObjectMacro(MovingImage, MovingImageType);
 
   /** Set/Get the Moving image2. */
   void
-  SetMovingImage2(MovingImagePointer movingImage2);
+  SetMovingImage2(const MovingImagePointer & movingImage2);
 
   itkGetConstObjectMacro(MovingImage2, MovingImageType);
 
   /** Set/Get the InitialTransfrom. */
   void
-  SetInitialTransform(typename CompositeTransformType::Pointer initialTransform);
+  SetInitialTransform(const typename CompositeTransformType::Pointer & initialTransform);
 
   /** Set/Get the Transfrom. */
   itkSetObjectMacro(Transform, TransformType);

@@ -51,10 +51,10 @@ ConvertMaskImageToSpatialMask(const itk::Image<unsigned char, 3>::ConstPointer &
 
 template <typename TransformType, unsigned int VImageDimension>
 void
-DoCenteredTransformMaskClipping(ImageMaskPointer &              fixedMask,
-                                ImageMaskPointer &              movingMask,
-                                typename TransformType::Pointer transform,
-                                double                          maskInferiorCutOffFromCenter)
+DoCenteredTransformMaskClipping(ImageMaskPointer &                      fixedMask,
+                                ImageMaskPointer &                      movingMask,
+                                const typename TransformType::Pointer & transform,
+                                double                                  maskInferiorCutOffFromCenter)
 {
   if (fixedMask.IsNull() || movingMask.IsNull())
   {
@@ -168,9 +168,9 @@ DoCenteredTransformMaskClipping(ImageMaskPointer &              fixedMask,
 template <typename TInputImage, typename TMaskImage>
 void
 ComputeRobustMinMaxMean(const float Qalpha, // Remove 1% from computations by setting Qalpha=0.005
-                        typename TInputImage::ConstPointer image,
-                        typename TMaskImage::ConstPointer  mask,
-                        float &                            minValue, // INFO:  Make this into
+                        const typename TInputImage::ConstPointer & image,
+                        const typename TMaskImage::ConstPointer &  mask,
+                        float &                                    minValue, // INFO:  Make this into
                                           // itk::NumericTraits<TInputImage::PixelType>::RealType;
                         float & maxValue, // INFO:  Make this into
                                           // itk::NumericTraits<TInputImage::PixelType>::RealType;
@@ -261,9 +261,9 @@ ComputeRobustMinMaxMean(const float Qalpha, // Remove 1% from computations by se
  */
 template <typename TInputImage, typename TMaskSpatialObject>
 typename TInputImage::Pointer
-ClampNoisyTailsOfImage(const float                               m_RemoveIntensityOutliers,
-                       typename TInputImage::ConstPointer        InputImage,
-                       typename TMaskSpatialObject::ConstPointer mask)
+ClampNoisyTailsOfImage(const float                                       m_RemoveIntensityOutliers,
+                       const typename TInputImage::ConstPointer &        InputImage,
+                       const typename TMaskSpatialObject::ConstPointer & mask)
 {
   using DuplicatorType = itk::ImageDuplicator<TInputImage>;
   auto duplicator = DuplicatorType::New();

@@ -170,13 +170,13 @@ WriteStrippedRigidTransformToDisk(
 template <typename InputImageType, typename OutputImageType>
 typename OutputImageType::Pointer
 TransformResample(
-  typename InputImageType::ConstPointer                                 inputImage,
-  typename itk::ImageBase<InputImageType::ImageDimension>::ConstPointer ReferenceImage,
-  const typename InputImageType::PixelType                              defaultValue,
-  typename itk::InterpolateImageFunction<
+  const typename InputImageType::ConstPointer &                                 inputImage,
+  const typename itk::ImageBase<InputImageType::ImageDimension>::ConstPointer & ReferenceImage,
+  const typename InputImageType::PixelType                                      defaultValue,
+  const typename itk::InterpolateImageFunction<
     InputImageType,
-    typename itk::NumericTraits<typename InputImageType::PixelType>::RealType>::Pointer interp,
-  typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer
+    typename itk::NumericTraits<typename InputImageType::PixelType>::RealType>::Pointer & interp,
+  const typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer &
     transform);
 
 /**
@@ -223,7 +223,7 @@ typename OutputImageType::Pointer
 SimpleGenericTransformImage(
   const InputImageType * const                                 OperandImage,
   const itk::ImageBase<InputImageType::ImageDimension> * const ReferenceImage,
-  typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer
+  const typename itk::Transform<double, InputImageType::ImageDimension, InputImageType::ImageDimension>::ConstPointer &
                                      genericTransform,
   typename InputImageType::PixelType suggestedDefaultValue, // NOTE:  This is
   // ignored in the

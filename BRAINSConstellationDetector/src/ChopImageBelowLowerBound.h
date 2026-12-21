@@ -53,7 +53,7 @@
 
 template <typename ImageType>
 void
-ChopImageBelowLowerBound(typename ImageType::Pointer         inputVolume,
+ChopImageBelowLowerBound(const typename ImageType::Pointer & inputVolume,
                          const typename ImageType::PixelType BackgroundFillValue,
                          const double                        PhysicalLowerBound)
 {

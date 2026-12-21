@@ -38,6 +38,7 @@
 #  include <sstream>
 #  include <vcl_compiler.h>
 #  include <iostream>
+#  include <utility>
 #  include "ImageCalculatorUtils.h"
 #  include <metaCommand.h>
 #  include <itkIdentityTransform.h>
@@ -144,7 +145,7 @@ static std::stringstream EffectiveInputFilters;
  * to all the pixels in an input image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-DoGaussian(typename ImageType::Pointer input, const double sigma)
+DoGaussian(const typename ImageType::Pointer & input, const double sigma)
 {
   using InternalImageType = itk::Image<float, ImageType::ImageDimension>;
   // Cast to float
@@ -173,7 +174,7 @@ DoGaussian(typename ImageType::Pointer input, const double sigma)
 /*This function if called performs histogram equalization with the given number of match points*/
 template <typename ImageType>
 typename ImageType::Pointer
-DoHisteq(typename ImageType::Pointer ref, typename ImageType::Pointer input, const int NumOfMatchPoints)
+DoHisteq(const typename ImageType::Pointer & ref, const typename ImageType::Pointer & input, const int NumOfMatchPoints)
 {
   using HistogramMatchingFilterType = itk::HistogramMatchingImageFilter<ImageType, ImageType>;
   auto matchingFilter = HistogramMatchingFilterType::New();
@@ -195,7 +196,7 @@ Ifilters(typename ImageType::Pointer input, MetaCommand command)
 {
   using PixelType = typename ImageType::PixelType;
 
-  typename ImageType::Pointer IntermediateImage = input;
+  typename ImageType::Pointer IntermediateImage = std::move(input);
   /*Multiplies a constant value to all the pixels of the Input image.*/
   if (!command.GetValueAsString("IMulC", "constant").empty())
   {
@@ -266,7 +267,7 @@ Ofilters(typename ImageType::Pointer input, MetaCommand command)
 {
   using PixelType = typename ImageType::PixelType;
   std::stringstream           EffectiveOutputFilters;
-  typename ImageType::Pointer IntermediateImage = input;
+  typename ImageType::Pointer IntermediateImage = std::move(input);
   /*Multiplies a constant value to all the pixels of the Output image.*/
   if (!command.GetValueAsString("OMulC", "constant").empty())
   {
@@ -331,7 +332,7 @@ Ofilters(typename ImageType::Pointer input, MetaCommand command)
 /*statfilters performs user specified statistical operations on the output image.*/
 template <typename ImageType>
 void
-statfilters(const typename ImageType::Pointer AccImage, MetaCommand command)
+statfilters(const typename ImageType::Pointer & AccImage, MetaCommand command)
 {
   std::map<std::string, std::string> StatDescription{};
   std::map<std::string, float>       StatValues{};
@@ -571,9 +572,9 @@ statfilters(const typename ImageType::Pointer AccImage, MetaCommand command)
   user specified data type. */
 template <typename InPixelType, typename PixelType, unsigned int ImageDims>
 void
-ProcessOutputStage(const typename itk::Image<InPixelType, ImageDims>::Pointer AccImage,
-                   const std::string &                                        outputImageFilename,
-                   MetaCommand                                                command)
+ProcessOutputStage(const typename itk::Image<InPixelType, ImageDims>::Pointer & AccImage,
+                   const std::string &                                          outputImageFilename,
+                   const MetaCommand &                                          command)
 {
   using InputImageType = itk::Image<InPixelType, ImageDims>;
   using OutputImageType = itk::Image<PixelType, ImageDims>;
@@ -627,10 +628,10 @@ private:
 
 template <typename ImageType>
 typename ImageType::Pointer
-DoResampleStep(int                         interpCode,
-               typename ImageType::Pointer ref_space,
-               bool                        isbinary,
-               typename ImageType::Pointer imageToResample)
+DoResampleStep(int                                 interpCode,
+               const typename ImageType::Pointer & ref_space,
+               bool                                isbinary,
+               typename ImageType::Pointer         imageToResample)
 {
   static auto id_tfm = itk::IdentityTransform<double, ImageType::ImageDimension>::New();
   if (ref_space.IsNull())

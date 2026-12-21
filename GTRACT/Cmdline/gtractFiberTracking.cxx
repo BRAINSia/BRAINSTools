@@ -57,7 +57,7 @@
 
 template <typename TImageType>
 void
-AdaptOriginAndDirection(typename TImageType::Pointer image)
+AdaptOriginAndDirection(const typename TImageType::Pointer & image)
 {
   typename TImageType::DirectionType imageDir = image->GetDirection();
   typename TImageType::PointType     origin = image->GetOrigin();
@@ -78,7 +78,7 @@ AdaptOriginAndDirection(typename TImageType::Pointer image)
 
 template <typename TImageType>
 vtkMatrix4x4 *
-CreateIjkToRasMatrix(typename TImageType::Pointer image)
+CreateIjkToRasMatrix(const typename TImageType::Pointer & image)
 {
   double         spacing[3];
   double         origin[3];

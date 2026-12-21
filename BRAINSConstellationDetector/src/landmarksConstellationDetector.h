@@ -24,6 +24,7 @@
 #ifndef __landmarksConstellationDetector__h
 #define __landmarksConstellationDetector__h
 #include <map>
+#include <utility>
 
 #include "landmarksConstellationCommon.h"
 #include "landmarksConstellationModelIO.h"
@@ -91,7 +92,7 @@ public:
   void
   SeteyeFixed_img(SImageType::Pointer image)
   {
-    m_eyeFixed_img = image; // This input is the output of Hough Eye detector
+    m_eyeFixed_img = std::move(image); // This input is the output of Hough Eye detector
   }
 
   void
@@ -119,7 +120,7 @@ public:
   void
   SetResultsDir(std::string resultsDir)
   {
-    this->m_ResultsDir = resultsDir;
+    this->m_ResultsDir = std::move(resultsDir);
   }
 
   void

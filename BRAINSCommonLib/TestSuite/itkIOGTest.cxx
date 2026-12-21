@@ -35,7 +35,7 @@
 // ---------------------------------------------------------------------------
 template <typename TPixel>
 static typename itk::Image<TPixel, 3>::Pointer
-MakeTestImage(std::function<TPixel(unsigned int, unsigned int, unsigned int)> pixelFn)
+MakeTestImage(const std::function<TPixel(unsigned int, unsigned int, unsigned int)> & pixelFn)
 {
   using ImageType = itk::Image<TPixel, 3>;
   auto image = ImageType::New();

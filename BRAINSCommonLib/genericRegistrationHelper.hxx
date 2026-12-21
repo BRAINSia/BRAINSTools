@@ -534,7 +534,7 @@ template <typename TTransformType,
           typename MetricType>
 void
 MultiModal3DMutualRegistrationHelper<TTransformType, TOptimizer, TFixedImage, TMovingImage, MetricType>::SetFixedImage(
-  FixedImagePointer fixedImage)
+  const FixedImagePointer & fixedImage)
 {
   itkDebugMacro("setting Fixed Image to " << fixedImage);
 
@@ -553,7 +553,7 @@ template <typename TTransformType,
           typename MetricType>
 void
 MultiModal3DMutualRegistrationHelper<TTransformType, TOptimizer, TFixedImage, TMovingImage, MetricType>::SetMovingImage(
-  MovingImagePointer movingImage)
+  const MovingImagePointer & movingImage)
 {
   itkDebugMacro("setting Moving Image to " << movingImage);
 
@@ -572,7 +572,7 @@ template <typename TTransformType,
           typename MetricType>
 void
 MultiModal3DMutualRegistrationHelper<TTransformType, TOptimizer, TFixedImage, TMovingImage, MetricType>::SetFixedImage2(
-  FixedImagePointer fixedImage2)
+  const FixedImagePointer & fixedImage2)
 {
   itkDebugMacro("setting Fixed Image to " << fixedImage2);
 
@@ -591,7 +591,7 @@ template <typename TTransformType,
           typename MetricType>
 void
 MultiModal3DMutualRegistrationHelper<TTransformType, TOptimizer, TFixedImage, TMovingImage, MetricType>::
-  SetMovingImage2(MovingImagePointer movingImage2)
+  SetMovingImage2(const MovingImagePointer & movingImage2)
 {
   itkDebugMacro("setting Moving Image to " << movingImage2);
 
@@ -610,7 +610,7 @@ template <typename TTransformType,
           typename MetricType>
 void
 MultiModal3DMutualRegistrationHelper<TTransformType, TOptimizer, TFixedImage, TMovingImage, MetricType>::
-  SetInitialTransform(typename CompositeTransformType::Pointer initialTransform)
+  SetInitialTransform(const typename CompositeTransformType::Pointer & initialTransform)
 {
   itkDebugMacro("setting Initial Transform to " << initialTransform);
   if (initialTransform.IsNull())

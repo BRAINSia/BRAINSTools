@@ -47,7 +47,7 @@
 /* Iadd adds 2 images at every pixel location and outputs the resulting image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Iadd(const typename ImageType::Pointer input1, typename ImageType::Pointer input2)
+Iadd(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::AddImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -62,7 +62,7 @@ Iadd(const typename ImageType::Pointer input1, typename ImageType::Pointer input
  * image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Isub(const typename ImageType::Pointer input1, const typename ImageType::Pointer input2)
+Isub(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::SubtractImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -77,7 +77,7 @@ Isub(const typename ImageType::Pointer input1, const typename ImageType::Pointer
  * image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Imul(const typename ImageType::Pointer input1, const typename ImageType::Pointer input2)
+Imul(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::MultiplyImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -92,7 +92,7 @@ Imul(const typename ImageType::Pointer input1, const typename ImageType::Pointer
  * image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Idiv(const typename ImageType::Pointer input1, const typename ImageType::Pointer input2)
+Idiv(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::DivideImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -108,7 +108,7 @@ Idiv(const typename ImageType::Pointer input1, const typename ImageType::Pointer
  * and outputs the resulting image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Imax(const typename ImageType::Pointer input1, const typename ImageType::Pointer input2)
+Imax(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::MaximumImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -124,7 +124,7 @@ Imax(const typename ImageType::Pointer input1, const typename ImageType::Pointer
  * and outputs the resulting image.*/
 template <typename ImageType>
 typename ImageType::Pointer
-Imin(const typename ImageType::Pointer input1, const typename ImageType::Pointer input2)
+Imin(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & input2)
 {
   using FilterType = itk::MinimumImageFilter<ImageType, ImageType, ImageType>;
   auto filter = FilterType::New();
@@ -140,7 +140,7 @@ Imin(const typename ImageType::Pointer input1, const typename ImageType::Pointer
 
 template <typename ImageType>
 typename ImageType::Pointer
-Iavg(typename ImageType::Pointer input1, int nimgs)
+Iavg(const typename ImageType::Pointer & input1, int nimgs)
 {
   auto image = ImageType::New();
   image->SetRegions(input1->GetLargestPossibleRegion());
@@ -160,7 +160,7 @@ Iavg(typename ImageType::Pointer input1, int nimgs)
 
 template <typename ImageType>
 typename ImageType::Pointer
-IMask(typename ImageType::Pointer input1, typename ImageType::Pointer mask)
+IMask(const typename ImageType::Pointer & input1, const typename ImageType::Pointer & mask)
 {
   auto image = ImageType::New();
   image->SetRegions(input1->GetLargestPossibleRegion());
@@ -181,7 +181,7 @@ IMask(typename ImageType::Pointer input1, typename ImageType::Pointer mask)
 
 template <typename ImageType>
 typename ImageType::Pointer
-ImageAddConstant(const typename ImageType::Pointer input, const double shiftvalue)
+ImageAddConstant(const typename ImageType::Pointer & input, const double shiftvalue)
 {
   // INFO:  This should be a UnaryImageFunctor operation to get multi-threading.
   // KENT: Replace the use of this filter with itk::AddImageFilter
@@ -204,7 +204,7 @@ ImageAddConstant(const typename ImageType::Pointer input, const double shiftvalu
 
 template <typename ImageType>
 typename ImageType::Pointer
-ImageMultiplyConstant(const typename ImageType::Pointer input, const double scalevalue)
+ImageMultiplyConstant(const typename ImageType::Pointer & input, const double scalevalue)
 {
   using MultFilterType =
     typename itk::MultiplyImageFilter<ImageType, itk::Image<double, ImageType::ImageDimension>, ImageType>;
@@ -222,7 +222,7 @@ ImageMultiplyConstant(const typename ImageType::Pointer input, const double scal
  * referencevalue should be 1;  however there is no defaulting to 1 here. */
 template <typename ImageType>
 typename ImageType::Pointer
-ImageComplementConstant(const typename ImageType::Pointer input, const double referencevalue)
+ImageComplementConstant(const typename ImageType::Pointer & input, const double referencevalue)
 {
   // INFO:  This should be a UnaryImageFunctor operation to get multi-threading.
   auto outImage = ImageType::New();
@@ -244,7 +244,7 @@ ImageComplementConstant(const typename ImageType::Pointer input, const double re
 
 template <typename ImageType>
 typename ImageType::Pointer
-ImageDivideConstant(typename ImageType::Pointer input, const double denominator)
+ImageDivideConstant(const typename ImageType::Pointer & input, const double denominator)
 {
   typename ImageType::Pointer DivImage = ImageMultiplyConstant<ImageType>(input, 1.0 / denominator);
   return DivImage;
@@ -252,7 +252,7 @@ ImageDivideConstant(typename ImageType::Pointer input, const double denominator)
 
 template <typename ImageType>
 void
-ImageSqrtValue(typename ImageType::Pointer Output, const typename ImageType::Pointer Input)
+ImageSqrtValue(typename ImageType::Pointer Output, const typename ImageType::Pointer & Input)
 {
   auto image = ImageType::New();
   image->SetRegions(Input->GetLargestPossibleRegion());
@@ -272,7 +272,7 @@ ImageSqrtValue(typename ImageType::Pointer Output, const typename ImageType::Poi
 
 template <typename ImageType>
 typename ImageType::Pointer
-ImageSqrtValue(const typename ImageType::Pointer input)
+ImageSqrtValue(const typename ImageType::Pointer & input)
 {
   typename ImageType::Pointer rval;
   ImageSqrtValue<ImageType>(rval, input);

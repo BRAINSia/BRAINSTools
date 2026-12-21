@@ -218,7 +218,7 @@ ReadImageCoronal(const std::string & fileName)
  */
 template <typename ImageType>
 void
-WriteConstImage(const typename ImageType::ConstPointer image, const std::string & filename)
+WriteConstImage(const typename ImageType::ConstPointer & image, const std::string & filename)
 {
   using WriterType = itk::ImageFileWriter<ImageType>;
   auto writer = WriterType::New();
@@ -245,7 +245,7 @@ WriteConstImage(const typename ImageType::ConstPointer image, const std::string 
  */
 template <typename ImageType>
 void
-WriteImage(const typename ImageType::Pointer image, const std::string & filename)
+WriteImage(const typename ImageType::Pointer & image, const std::string & filename)
 {
   const typename ImageType::ConstPointer temp(image.GetPointer());
   WriteConstImage<ImageType>(temp, filename);
@@ -325,7 +325,7 @@ ScaleAndCast(const typename InputImageType::Pointer &  image,
  */
 template <typename InputImageType, typename OutputImageType>
 typename OutputImageType::Pointer
-PreserveCast(const typename InputImageType::Pointer image)
+PreserveCast(const typename InputImageType::Pointer & image)
 {
   const typename InputImageType::PixelType  inputmin = itk::NumericTraits<typename InputImageType::PixelType>::min();
   const typename InputImageType::PixelType  inputmax = itk::NumericTraits<typename InputImageType::PixelType>::max();

@@ -163,6 +163,7 @@ int
 RunPrimaryRoutine(std::vector<std::string> args)
 {
   std::vector<char *> argv;
+  argv.reserve(args.size() + 1);
   for (auto & a : args)
   {
     argv.push_back(a.data());

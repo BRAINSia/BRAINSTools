@@ -39,6 +39,7 @@ RunInvert(const std::string & input, const std::string & output)
 {
   std::vector<std::string> args{ "gtractInvertRigidTransform", "--inputTransform", input, "--outputTransform", output };
   std::vector<char *>      argv;
+  argv.reserve(args.size() + 1);
   for (auto & a : args)
   {
     argv.push_back(a.data());

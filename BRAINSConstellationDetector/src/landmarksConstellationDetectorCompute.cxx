@@ -526,7 +526,7 @@ landmarksConstellationDetector::Compute(const SImageType::Pointer & orig_space_i
             {
               for (const auto & midlineIt : m_MidlinePointsList)
               {
-                if (midlineIt.compare(LlsMatrix_name) == 0)
+                if (midlineIt == LlsMatrix_name)
                 {
                   localSearchRadiusLR = searchRadiusLR;                 // a variable changed with err_MSP
                   iteratively_updated_msp_lmks[LlsMatrix_name][0] = 0.; // search starts near EMSP

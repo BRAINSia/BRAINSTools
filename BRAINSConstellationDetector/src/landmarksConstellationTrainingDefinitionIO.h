@@ -114,7 +114,7 @@ public:
       float       val = 0;
       this->Read<std::string>(input, name);
 
-      while (name.compare("END") != 0)
+      while (name != "END")
       {
         this->Read<float>(input, val);
         this->m_Radius[name] = val;

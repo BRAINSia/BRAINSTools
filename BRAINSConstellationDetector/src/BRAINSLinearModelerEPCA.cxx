@@ -68,8 +68,7 @@ CreateLmkDB(const std::string & filename, LmkDBType & baseLmkDB, LmkDBType & EPC
     {
       const std::string name = itLmk->first;
       // Save base landmarks
-      if ((name.compare("AC") == 0) || (name.compare("PC") == 0) || (name.compare("RP") == 0) ||
-          (name.compare("VN4") == 0) || (name.compare("LE") == 0) || (name.compare("RE") == 0))
+      if ((name == "AC") || (name == "PC") || (name == "RP") || (name == "VN4") || (name == "LE") || (name == "RE"))
       {
         baseLmkDB[name][line] = itLmk->second;
       }
@@ -133,7 +132,7 @@ InitializeXi(LmkDBType & baseLmkDB)
   auto         itDB = baseLmkDB.begin();
   while (itDB != baseLmkDB.end())
   {
-    if (itDB->first.compare("RP") != 0)
+    if (itDB->first != "RP")
     {
       unsigned int   j = 0; // dataset index
       DatasetMapType datasetMap = itDB->second;

@@ -436,7 +436,7 @@ BRAINSConstellationDetectorPrimary::Compute()
   // ----------------------
   // Write results to disk
   std::cout << "\nWriting results to files..." << std::endl;
-  if (this->m_outputTransform.compare("") != 0)
+  if (!this->m_outputTransform.empty())
   {
     const auto writer = TransformWriterType::New();
     writer->SetInput(constellation2->GetOrigToACPCVersorTransform());
@@ -454,7 +454,7 @@ BRAINSConstellationDetectorPrimary::Compute()
   }
 
   std::string preferedOutputReferenceImage = "";
-  if (this->m_outputVolume.compare("") != 0)
+  if (!this->m_outputVolume.empty())
   {
     preferedOutputReferenceImage = this->m_outputVolume;
     // This will be overwritten if outputResampledVolume is set
@@ -475,7 +475,7 @@ BRAINSConstellationDetectorPrimary::Compute()
     std::cout << "The output unresampled volume is written." << std::endl;
   }
 
-  if (this->m_outputResampledVolume.compare("") != 0)
+  if (!this->m_outputResampledVolume.empty())
   {
     preferedOutputReferenceImage = this->m_outputResampledVolume;
     // This will be overwritten if outputResampledVolume is set
@@ -497,26 +497,26 @@ BRAINSConstellationDetectorPrimary::Compute()
   }
 
   // ------------------------
-  if (this->m_outputLandmarksInInputSpace.compare("") != 0)
+  if (!this->m_outputLandmarksInInputSpace.empty())
   {
     WriteITKtoSlicer3Lmk(this->m_outputLandmarksInInputSpace, this->m_outputLandmarksInInputSpaceMap);
     std::cout << "The output landmarks list file in the original space is written. \n    "
               << this->m_outputLandmarksInInputSpace << std::endl;
   }
 
-  if (this->m_outputLandmarksInACPCAlignedSpace.compare("") != 0)
+  if (!this->m_outputLandmarksInACPCAlignedSpace.empty())
   {
     WriteITKtoSlicer3Lmk(this->m_outputLandmarksInACPCAlignedSpace, this->m_outputLandmarksInACPCAlignedSpaceMap);
     std::cout << "The output landmarks list file in the output space is written. \n    "
               << this->m_outputLandmarksInACPCAlignedSpace << std::endl;
-    if (preferedOutputReferenceImage.compare("") == 0)
+    if (preferedOutputReferenceImage.empty())
     {
       std::cout << "WARNING no aligned output volume is requested." << std::endl;
     }
   }
 
   // ----------------------
-  if (this->m_outputMRML.compare("") != 0)
+  if (!this->m_outputMRML.empty())
   {
     WriteMRMLFile(this->m_outputMRML,
                   this->m_outputLandmarksInInputSpace,
@@ -530,7 +530,7 @@ BRAINSConstellationDetectorPrimary::Compute()
     std::cout << "The output mrml scene file is written." << std::endl;
   }
 
-  if (this->m_outputUntransformedClippedVolume.compare("") != 0)
+  if (!this->m_outputUntransformedClippedVolume.empty())
   {
     const auto writer = WriterType::New();
     writer->SetFileName(this->m_outputUntransformedClippedVolume);
@@ -548,8 +548,8 @@ BRAINSConstellationDetectorPrimary::Compute()
     std::cout << "The output untransformed clipped volume is written." << std::endl;
   }
 
-  if ((this->m_outputVerificationScript.compare("") != 0) &&
-      (this->m_outputLandmarksInACPCAlignedSpace.compare("") != 0) && (this->m_outputVolume.compare("") != 0))
+  if ((!this->m_outputVerificationScript.empty()) && (!this->m_outputLandmarksInACPCAlignedSpace.empty()) &&
+      (!this->m_outputVolume.empty()))
   {
     writeVerificationScript(
       this->m_outputVerificationScript, this->m_outputVolume, this->m_outputLandmarksInACPCAlignedSpace);

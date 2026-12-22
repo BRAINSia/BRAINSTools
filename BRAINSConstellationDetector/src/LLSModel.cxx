@@ -265,7 +265,7 @@ LLSModel ::Read()
     // Read version ID
     {
       const std::string Version = this->ReadString(LLSModel::m_LLSVersionGroupName);
-      if (Version.compare(BCDVersionString) != 0)
+      if (Version != BCDVersionString)
       {
         itkGenericExceptionMacro(<< "Input LLSModel File Is Outdated!\n"
                                  << "Input LLSModelFile version: " << Version

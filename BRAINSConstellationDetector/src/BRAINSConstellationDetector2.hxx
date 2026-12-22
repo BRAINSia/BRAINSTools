@@ -355,7 +355,7 @@ BRAINSConstellationDetector2<TInputImage, TOutputImage>::GenerateData()
                         true);
   }
 
-  if (this->m_WriteBranded2DImage.compare("") != 0)
+  if (!this->m_WriteBranded2DImage.empty())
   {
     MakeBranded2DImage(this->m_OutputResampledImage.GetPointer(),
                        myDetector,

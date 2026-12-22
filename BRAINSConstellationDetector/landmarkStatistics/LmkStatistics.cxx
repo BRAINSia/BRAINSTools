@@ -101,7 +101,7 @@ main(int argc, char * argv[])
   unsigned int             numNamedLandmarks = 0;
   for (auto & it : LandmarksMapVector[0])
   {
-    if ((it.first).compare("") != 0)
+    if (!it.first.empty())
     {
       LandmarksNames.push_back(it.first);
       ++numNamedLandmarks;

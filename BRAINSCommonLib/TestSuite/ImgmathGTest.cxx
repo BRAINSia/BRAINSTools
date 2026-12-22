@@ -293,31 +293,22 @@ TEST_F(ImgmathTest, ImageDivideConstantSmall)
 }
 
 // -----------------------------------------------------------------------
-// ImageSqrtValue: note the implementation just copies pixels (see Imgmath.h),
-// it does NOT actually compute sqrt despite the name.  We test actual behavior.
-// The two-argument overload writes into Output, the one-argument returns a copy.
+// ImageSqrtValue: sqrt(A * A) == |A|; squaring keeps every input non-negative
 // -----------------------------------------------------------------------
 TEST_F(ImgmathTest, ImageSqrtValueOneArg)
 {
-  // The one-argument overload calls the two-argument overload which
-  // just copies pixel values (no actual sqrt).
-  // However the two-argument overload assigns to a local pointer,
-  // so the returned pointer from the one-argument version may be null.
-  // We test whatever the actual behavior is.
-  ImageType::Pointer result = ImageSqrtValue<ImageType>(imageA);
-  // The implementation has a bug: the two-arg version assigns to a local
-  // copy of the output pointer, so the one-arg version gets a null pointer.
-  // If result is null, that documents the known behavior.
-  if (result.IsNotNull())
-  {
-    VerifyAllVoxels(result, [](const IndexType & idx) {
-      // Implementation copies, does not sqrt
-      return ExpectedA(idx);
-    });
-  }
-  else
-  {
-    // Document the known bug: one-arg ImageSqrtValue returns null
-    SUCCEED() << "ImageSqrtValue one-arg returns null (known implementation issue)";
-  }
+  const ImageType::Pointer squared = Imul<ImageType>(imageA, imageA);
+  const ImageType::Pointer result = ImageSqrtValue<ImageType>(squared);
+  ASSERT_TRUE(result.IsNotNull());
+  VerifyAllVoxels(result, [](const IndexType & idx) { return std::abs(ExpectedA(idx)); });
+  VerifyAllVoxels(squared, [](const IndexType & idx) { return ExpectedA(idx) * ExpectedA(idx); });
+}
+
+TEST_F(ImgmathTest, ImageSqrtValueTwoArg)
+{
+  const ImageType::Pointer squared = Imul<ImageType>(imageA, imageA);
+  ImageType::Pointer       result;
+  ImageSqrtValue<ImageType>(result, squared);
+  ASSERT_TRUE(result.IsNotNull());
+  VerifyAllVoxels(result, [](const IndexType & idx) { return std::abs(ExpectedA(idx)); });
 }

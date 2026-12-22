@@ -124,7 +124,7 @@ static void
 WriteITKtoSlicer3LmkOldSlicer3(const std::string & landmarksFilename, const LandmarksMapType & landmarks)
 {
   const itk::NumberToString<double> doubleConvert;
-  const std::string fullPathLandmarksFileName = itksys::SystemTools::CollapseFullPath(landmarksFilename.c_str());
+  const std::string fullPathLandmarksFileName = itksys::SystemTools::CollapseFullPath(landmarksFilename);
 
   std::stringstream lmkPointStream;
 
@@ -174,7 +174,7 @@ static void
 WriteITKtoSlicer3LmkSlicer4(const std::string & landmarksFilename, const LandmarksMapType & landmarks)
 {
   const itk::NumberToString<double> doubleConvert;
-  const std::string fullPathLandmarksFileName = itksys::SystemTools::CollapseFullPath(landmarksFilename.c_str());
+  const std::string fullPathLandmarksFileName = itksys::SystemTools::CollapseFullPath(landmarksFilename);
 
   std::stringstream lmkPointStream;
   unsigned int      numNamedLandmarks = 0;
@@ -218,7 +218,7 @@ static LandmarksMapType
 ReadSlicer3toITKLmkOldSlicer(const std::string & landmarksFilename)
 {
   LandmarksMapType  landmarks;
-  const std::string landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksFilename.c_str());
+  const std::string landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksFilename);
   std::ifstream     myfile(landmarksFilenameTmp.c_str());
 
   if (!myfile.is_open())
@@ -311,7 +311,7 @@ ReadSlicer3toITKLmkSlicer4(const std::string & landmarksFilename)
 {
   LandmarksMapType landmarks;
 
-  const std::string landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksFilename.c_str());
+  const std::string landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksFilename);
   std::ifstream     myfile(landmarksFilenameTmp.c_str());
 
   if (!myfile.is_open())

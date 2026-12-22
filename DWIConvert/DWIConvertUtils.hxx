@@ -44,7 +44,7 @@ ReadScalarVolume(typename TImage::Pointer & img,
 {
   auto imgReader = itk::ImageFileReader<TImage>::New();
 
-  imgReader->SetFileName(fname.c_str());
+  imgReader->SetFileName(fname);
   try
   {
     imgReader->Update();
@@ -91,7 +91,7 @@ ReadScalarVolume(typename TImage::Pointer & img,
       using DoubleImageType = itk::Image<double, TImage::ImageDimension>;
       using DoubleImageReaderType = itk::ImageFileReader<DoubleImageType>;
       auto doubleReader = DoubleImageReaderType::New();
-      doubleReader->SetFileName(fname.c_str());
+      doubleReader->SetFileName(fname);
       try
       {
         imgReader = nullptr; // Throw away existing reader (save memory)
@@ -125,7 +125,7 @@ ReadVectorVolume(typename TImage::Pointer & img,
 {
   auto imgReader = itk::ImageFileReader<TImage>::New();
 
-  imgReader->SetFileName(fname.c_str());
+  imgReader->SetFileName(fname);
   try
   {
     imgReader->Update();
@@ -172,7 +172,7 @@ ReadVectorVolume(typename TImage::Pointer & img,
       using DoubleImageType = itk::VectorImage<double, TImage::ImageDimension>;
       using DoubleImageReaderType = itk::ImageFileReader<DoubleImageType>;
       auto doubleReader = DoubleImageReaderType::New();
-      doubleReader->SetFileName(fname.c_str());
+      doubleReader->SetFileName(fname);
       try
       {
         imgReader = nullptr; // Throw away existing reader (save memory)

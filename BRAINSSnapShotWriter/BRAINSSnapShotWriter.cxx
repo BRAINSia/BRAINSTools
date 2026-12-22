@@ -154,7 +154,7 @@ ReadImageVolumes(TStringVectorType filenameVector, const size_t interpType)
     std::cout << "Reading image " << i + 1 << ": " << filenameVector[i] << "...\n";
 
     const auto reader = TReaderType::New();
-    reader->SetFileName(filenameVector[i].c_str());
+    reader->SetFileName(filenameVector[i]);
 
     try
     {

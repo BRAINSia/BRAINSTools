@@ -37,8 +37,8 @@ BRAINSConstellationDetectorPrimary::BRAINSConstellationDetectorPrimary()
   , m_forceHoughEyeDetectorReportFailure(false)
   , m_debug(false)
   , m_verbose(false)
-  , m_inputTemplateModel(itksys::SystemTools::GetProgramPath(pathOut.c_str()) + "/" + "T1.mdl")
-  , m_llsModel(itksys::SystemTools::GetProgramPath(pathOut.c_str()) + "/" + "LLSModel.h5")
+  , m_inputTemplateModel(itksys::SystemTools::GetProgramPath(pathOut) + "/" + "T1.mdl")
+  , m_llsModel(itksys::SystemTools::GetProgramPath(pathOut) + "/" + "LLSModel.h5")
   , m_inputVolume("")
   , m_outputVolume("")
   , m_outputResampledVolume("")
@@ -205,7 +205,7 @@ BRAINSConstellationDetectorPrimary::Compute()
       // if it exists and the string matches what we put in on the image to write, AOK.
       if (itk::ExposeMetaData<std::string>(dict, metaDataEMSP_FCSVName, ImageMetaDataEMSPFileOverride) != false)
       {
-        std::string directoryName = itksys::SystemTools::GetParentDirectory(this->m_inputVolume.c_str());
+        std::string directoryName = itksys::SystemTools::GetParentDirectory(this->m_inputVolume);
         if (directoryName.empty())
         {
           directoryName = ".";

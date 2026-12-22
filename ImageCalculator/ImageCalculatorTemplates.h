@@ -364,7 +364,7 @@ statfilters(const typename ImageType::Pointer & AccImage, MetaCommand command)
 
   if (!command.GetValueAsString("Statmask", "File Name").empty())
   {
-    reader->SetFileName(command.GetValueAsString("Statmask", "File Name").c_str());
+    reader->SetFileName(command.GetValueAsString("Statmask", "File Name"));
 
     try
     {
@@ -710,7 +710,7 @@ ImageCalculatorReadWrite(MetaCommand & command)
   using PixelType = typename ImageType::PixelType;
   // Read the first Image
   auto reader = ReaderType::New();
-  reader->SetFileName(InputList.at(0).c_str());
+  reader->SetFileName(InputList.at(0));
   std::cout << "Reading 1st Image..." << InputList.at(0).c_str() << std::endl;
   try
   {
@@ -737,7 +737,7 @@ ImageCalculatorReadWrite(MetaCommand & command)
     std::cout << "Reading image.... " << InputList.at(currimage).c_str() << std::endl;
 
     auto reader2 = ReaderType::New();
-    reader2->SetFileName(InputList.at(currimage).c_str());
+    reader2->SetFileName(InputList.at(currimage));
     try
     {
       reader2->Update();

@@ -50,7 +50,7 @@ DWIConverterFactory::New()
 {
 
   // Directory of DICOM slices?
-  if (itksys::SystemTools::FileIsDirectory(m_DicomDirectory.c_str()))
+  if (itksys::SystemTools::FileIsDirectory(m_DicomDirectory))
   {
     DWIDICOMConverterBase::InputNamesGeneratorType::Pointer inputNames =
       DWIDICOMConverterBase::InputNamesGeneratorType::New();

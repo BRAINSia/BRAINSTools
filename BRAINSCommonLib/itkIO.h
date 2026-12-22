@@ -58,7 +58,7 @@ ReadImage(const std::string & fileName)
   auto                     dicomIO = itk::GDCMImageIO::New();
   if (dicomIO->CanReadFile(fileName.c_str()) || (itksys::SystemTools::LowerCase(extension) == ".dcm"))
   {
-    std::string dicomDir = itksys::SystemTools::GetParentDirectory(fileName.c_str());
+    std::string dicomDir = itksys::SystemTools::GetParentDirectory(fileName);
 
     auto FileNameGenerator = itk::GDCMSeriesFileNames::New();
     FileNameGenerator->SetUseSeriesDetails(true);
@@ -93,7 +93,7 @@ ReadImage(const std::string & fileName)
   {
     using ReaderType = itk::ImageFileReader<TImage>;
     auto reader = ReaderType::New();
-    reader->SetFileName(fileName.c_str());
+    reader->SetFileName(fileName);
     try
     {
       reader->Update();

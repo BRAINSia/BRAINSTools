@@ -174,8 +174,7 @@ main(int argc, char * argv[])
   /* Extract Diffusion Information from the Header */
   std::string BValue_str;
   std::string BValue_keyStr("DWMRI_b-value");
-  itk::ExposeMetaData<std::string>(
-    vectorImageReader->GetOutput()->GetMetaDataDictionary(), BValue_keyStr.c_str(), BValue_str);
+  itk::ExposeMetaData<std::string>(vectorImageReader->GetOutput()->GetMetaDataDictionary(), BValue_keyStr, BValue_str);
   double BValue = BRAINSTools::safe_stod(BValue_str);
   std::cout << "The BValue was found to be " << BValue_str << std::endl;
 

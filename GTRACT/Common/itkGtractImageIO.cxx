@@ -88,7 +88,7 @@ GtractImageIO::Load3dShortImage()
   using FileReaderType = itk::ImageFileReader<Short3dImageType>;
   auto reader = FileReaderType::New();
   std::cout << "Loading image " << m_FileName << " ...." << std::endl;
-  reader->SetFileName(m_FileName.c_str());
+  reader->SetFileName(m_FileName);
   reader->Update();
 
   m_Short3dImage = reader->GetOutput();
@@ -100,7 +100,7 @@ GtractImageIO::Load4dShortImage()
   using FileReaderType = itk::ImageFileReader<Short4dImageType>;
   auto reader = FileReaderType::New();
   std::cout << "Loading image " << m_FileName << " ...." << std::endl;
-  reader->SetFileName(m_FileName.c_str());
+  reader->SetFileName(m_FileName);
   reader->Update();
 
   m_Short4dImage = reader->GetOutput();
@@ -112,7 +112,7 @@ GtractImageIO::Load3dFloatImage()
   using FileReaderType = itk::ImageFileReader<Float3dImageType>;
   auto reader = FileReaderType::New();
   std::cout << "Loading image " << m_FileName << " ...." << std::endl;
-  reader->SetFileName(m_FileName.c_str());
+  reader->SetFileName(m_FileName);
   reader->Update();
 
   m_Float3dImage = reader->GetOutput();
@@ -124,7 +124,7 @@ GtractImageIO::Load3dRgbImage()
   using FileReaderType = itk::ImageFileReader<Rgb3dImageType>;
   auto reader = FileReaderType::New();
   std::cout << "Loading image " << m_FileName << " ...." << std::endl;
-  reader->SetFileName(m_FileName.c_str());
+  reader->SetFileName(m_FileName);
   reader->Update();
 
   m_Rgb3dImage = reader->GetOutput();
@@ -136,7 +136,7 @@ GtractImageIO::LoadTensorImage()
   using FileReaderType = itk::ImageFileReader<TensorImageType>;
   auto reader = FileReaderType::New();
   std::cout << "Loading image " << m_FileName << " ...." << std::endl;
-  reader->SetFileName(m_FileName.c_str());
+  reader->SetFileName(m_FileName);
   reader->Update();
 
   m_TensorImage = reader->GetOutput();
@@ -217,9 +217,9 @@ GtractImageIO::Load3dDICOMSeries()
   /* Generate a list of Series UIDs */
   const itk::GDCMSeriesFileNames::Pointer FileNameGenerator = itk::GDCMSeriesFileNames::New();
   FileNameGenerator->SetUseSeriesDetails(false);
-  FileNameGenerator->SetDirectory(m_DicomDirectory.c_str());
+  FileNameGenerator->SetDirectory(m_DicomDirectory);
 
-  reader->SetFileNames(FileNameGenerator->GetFileNames(m_DicomSeriesUID.c_str()));
+  reader->SetFileNames(FileNameGenerator->GetFileNames(m_DicomSeriesUID));
   reader->SetImageIO(dicomIO);
 
   std::cout << "Loading dicom images...." << std::endl;
@@ -239,9 +239,9 @@ GtractImageIO::Load4dDICOMSeries()
   /* Generate a list of Series UIDs */
   const itk::GDCMSeriesFileNames::Pointer FileNameGenerator = itk::GDCMSeriesFileNames::New();
   FileNameGenerator->SetUseSeriesDetails(true);
-  FileNameGenerator->SetDirectory(m_DicomDirectory.c_str());
+  FileNameGenerator->SetDirectory(m_DicomDirectory);
 
-  reader->SetFileNames(FileNameGenerator->GetFileNames(m_DicomSeriesUID.c_str()));
+  reader->SetFileNames(FileNameGenerator->GetFileNames(m_DicomSeriesUID));
   reader->SetImageIO(dicomIO);
 
   std::cout << "Loading dicom images...." << std::endl;

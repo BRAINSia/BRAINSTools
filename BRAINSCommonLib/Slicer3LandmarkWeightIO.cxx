@@ -31,8 +31,7 @@ WriteITKtoSlicer3LmkWts(const std::string & landmarksWeightFilename, const Landm
 {
   const itk::NumberToString<double> doubleConvert;
 
-  const std::string fullPathLandmarksWeightFileName =
-    itksys::SystemTools::CollapseFullPath(landmarksWeightFilename.c_str());
+  const std::string fullPathLandmarksWeightFileName = itksys::SystemTools::CollapseFullPath(landmarksWeightFilename);
 
   std::stringstream lmkWeightStream;
   for (const auto & landmark : landmarks)
@@ -71,7 +70,7 @@ extern LandmarksWeightMapType
 ReadSlicer3toITKLmkWts(const std::string & landmarksWeightFilename)
 {
   LandmarksWeightMapType landmarks;
-  const std::string      landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksWeightFilename.c_str());
+  const std::string      landmarksFilenameTmp = itksys::SystemTools::CollapseFullPath(landmarksWeightFilename);
   std::ifstream          myfile(landmarksFilenameTmp.c_str());
 
   if (!myfile.is_open())

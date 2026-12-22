@@ -93,8 +93,8 @@ DoIt(const std::string & inputVolume1, const std::string & inputVolume2, PixelTy
   auto firstReader = FileReaderType::New();
   auto secondReader = FileReaderType::New();
 
-  firstReader->SetFileName(inputVolume1.c_str());
-  secondReader->SetFileName(inputVolume2.c_str());
+  firstReader->SetFileName(inputVolume1);
+  secondReader->SetFileName(inputVolume2);
 
   firstReader->Update();
   secondReader->Update();
@@ -242,7 +242,7 @@ GetImageType(const std::string &                 fileName,
 {
   using ImageType = itk::Image<short, 3>;
   auto imageReader = itk::ImageFileReader<ImageType>::New();
-  imageReader->SetFileName(fileName.c_str());
+  imageReader->SetFileName(fileName);
   imageReader->UpdateOutputInformation();
 
   // const unsigned int componentNum = imageReader->GetImageIO()->GetNumberOfComponents();

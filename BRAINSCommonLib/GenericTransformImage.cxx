@@ -152,7 +152,7 @@ WriteBothTransformsToDisk(const typename itk::Transform<TInputScalarType, 3, 3>:
                 << "Changing filename from " << outputTransform << " to " << compositeTransformName << std::endl;
     }
     itk::WriteTransformToDisk<TInputScalarType, TWriteScalarType>(genericCompositeTransform.GetPointer(),
-                                                                  compositeTransformName.c_str());
+                                                                  compositeTransformName);
   }
   else
   {

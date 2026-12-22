@@ -437,7 +437,7 @@ WriteMRMLFile(const std::string &                                        outputM
   using ImageType = itk::Image<PixelType, LocalImageDimension>;
   using ReaderType = itk::ImageFileReader<ImageType>;
 
-  const std::string mrmlFullFilename = itksys::SystemTools::CollapseFullPath(outputMRML.c_str());
+  const std::string mrmlFullFilename = itksys::SystemTools::CollapseFullPath(outputMRML);
   std::string       outputLandmarksInInputSpaceFullFilenameWithoutExtension = "";
   std::string       outputLandmarksInOutputSpaceFullFilenameWithoutExtension = "";
   std::string       inputVolumeFullFilename = "";
@@ -449,39 +449,39 @@ WriteMRMLFile(const std::string &                                        outputM
 
   if (outputLandmarksInInputSpace.compare("") != 0)
   {
-    outputLandmarksInInputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpace.c_str());
+    outputLandmarksInInputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpace);
     outputLandmarksInInputSpaceFullFilenameWithoutExtension =
       itksys::SystemTools::GetFilenamePath(outputLandmarksInInputSpace) + "/" +
       itksys::SystemTools::GetFilenameWithoutLastExtension(outputLandmarksInInputSpace);
     outputLandmarksInInputSpaceFullFilenameWithoutExtension =
-      itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpaceFullFilenameWithoutExtension.c_str());
+      itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpaceFullFilenameWithoutExtension);
   }
 
   if (outputLandmarksInOutputSpace.compare("") != 0)
   {
-    outputLandmarksInOutputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpace.c_str());
+    outputLandmarksInOutputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpace);
     outputLandmarksInOutputSpaceFullFilenameWithoutExtension =
       itksys::SystemTools::GetFilenamePath(outputLandmarksInOutputSpace) + "/" +
       itksys::SystemTools::GetFilenameWithoutLastExtension(outputLandmarksInOutputSpace);
     outputLandmarksInOutputSpaceFullFilenameWithoutExtension =
-      itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpaceFullFilenameWithoutExtension.c_str());
+      itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpaceFullFilenameWithoutExtension);
   }
 
   if (inputVolume.compare("") != 0)
   {
-    inputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(inputVolume.c_str());
+    inputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(inputVolume);
     inputVolumeFilenameWithoutPath = itksys::SystemTools::GetFilenameName(inputVolumeFullFilename);
   }
 
   if (outputVolume.compare("") != 0)
   {
-    outputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(outputVolume.c_str());
+    outputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(outputVolume);
     outputVolumeFilenameWithoutPath = itksys::SystemTools::GetFilenameName(outputVolumeFullFilename);
   }
 
   if (outputTransform.compare("") != 0)
   {
-    outputTransformFullFilename = itksys::SystemTools::CollapseFullPath(outputTransform.c_str());
+    outputTransformFullFilename = itksys::SystemTools::CollapseFullPath(outputTransform);
     outputTransformFilenameWithoutPath = itksys::SystemTools::GetFilenameName(outputTransformFullFilename);
   }
 

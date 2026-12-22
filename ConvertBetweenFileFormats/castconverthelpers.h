@@ -211,7 +211,7 @@ ReadCastWriteImage(const std::string & inputFileName, const std::string & output
   caster->SetScale(1.0);
 
   /** Create and setup the reader. */
-  reader->SetFileName(inputFileName.c_str());
+  reader->SetFileName(inputFileName);
 
 #ifdef VTK_FOUND
   if (inputFileName.rfind(".vti") == (inputFileName.size() - 4))

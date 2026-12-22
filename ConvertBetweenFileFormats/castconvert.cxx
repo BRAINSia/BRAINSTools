@@ -142,7 +142,7 @@ main(int argc, char * argv[])
 
     /** Check if input is a file or a directory. */
     const bool  exists = itksys::SystemTools::FileExists(input.c_str());
-    const bool  isDir = itksys::SystemTools::FileIsDirectory(input.c_str());
+    const bool  isDir = itksys::SystemTools::FileIsDirectory(input);
     const bool  isVTI = (input.rfind(".vti") == (input.size() - 4));
     bool        isDICOM = false;
     std::string inputFileName;
@@ -205,7 +205,7 @@ main(int argc, char * argv[])
     if (!isDICOM && !isVTI)
     {
       /** Set the inputFileName in the testReader. */
-      testReader->SetFileName(inputFileName.c_str());
+      testReader->SetFileName(inputFileName);
     }
     else if (!isVTI)
     {
@@ -220,7 +220,7 @@ main(int argc, char * argv[])
       testReader->SetImageIO(dicomIO);
 
       /** Set the name of the 2D dicom image in the testReader. */
-      testReader->SetFileName(fileName.c_str());
+      testReader->SetFileName(fileName);
     } // end isDICOM
 
     // The defaults are arbitrary. They are computed from GenerateOutputInformation

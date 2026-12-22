@@ -111,7 +111,7 @@ landmarksConstellationDetector::ComputeFinalRefinedACPCAlignedTransform(
     LandmarksWeightMapType landmarkWeights;
     if (!this->m_atlasLandmarkWeights.empty())
     {
-      landmarkWeights = ReadLandmarkWeights(this->m_atlasLandmarkWeights.c_str());
+      landmarkWeights = ReadLandmarkWeights(this->m_atlasLandmarkWeights);
       std::cout << "read atlas landmarksweights:  " << this->m_atlasLandmarkWeights << std::endl;
     }
     // TEST turning this back on.
@@ -729,7 +729,7 @@ WriteManualFixFiles(const std::string &      EMSP_Fiducial_file_name,
 { // ADD MetaData for EMSP_FCSV_FILENAME
   itk::MetaDataDictionary & dict = mspVolume->GetMetaDataDictionary();
   const char * const        metaDataEMSP_FCSVName = "EMSP_FCSV_FILENAME";
-  itk::EncapsulateMetaData<std::string>(dict, metaDataEMSP_FCSVName, EMSP_Fiducial_file_name.c_str());
+  itk::EncapsulateMetaData<std::string>(dict, metaDataEMSP_FCSVName, EMSP_Fiducial_file_name);
 
   // write EMSP aligned image
   itkUtil::WriteImage<SImageType>(mspVolume, resultDir + "/EMSP.nrrd");

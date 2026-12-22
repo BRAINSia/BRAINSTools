@@ -394,8 +394,8 @@ main(int argc, char * argv[])
         {
           std::stringstream s("");
           s << "image_" << it->first << "_TestRotated_" << current_angle << "_";
-          const std::string rotatedName = resultsDir + "/" + s.str().c_str() +
-                                          itksys::SystemTools::GetFilenameName(mDef[currentDataset].GetImageFilename());
+          const std::string rotatedName =
+            resultsDir + "/" + s.str() + itksys::SystemTools::GetFilenameName(mDef[currentDataset].GetImageFilename());
           std::cout << "Writing file: " << rotatedName << std::endl;
           itkUtil::WriteImage<SImageType>(image_TestRotated, rotatedName);
         }

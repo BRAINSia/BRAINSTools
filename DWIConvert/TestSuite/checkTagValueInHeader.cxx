@@ -103,7 +103,7 @@ main(int argc, char * argv[])
     {
       std::string tag;
       std::getline(lineStream, tag, ' ');
-      if (0 != tag.length())
+      if (!tag.empty())
       {
         fileTag += tag + " ";
       }
@@ -121,7 +121,7 @@ main(int argc, char * argv[])
       {
         sectionStr.clear();
         std::getline(lineStream, sectionStr, ' ');
-        if (0 == sectionStr.length())
+        if (sectionStr.empty())
           --i;
       }
       std::cout << "finding section = " << sectionStr << std::endl;

@@ -206,7 +206,7 @@ ExtractTransform(typename itk::ScaleSkewVersor3DTransform<TScalarType>::Pointer 
 }
 
 #define CHECK_PARAMETER_IS_SET(parameter, message) \
-  if ((parameter) == "")                           \
+  if ((parameter).empty())                         \
   {                                                \
     std::cerr << (message) << std::endl;           \
     return EXIT_FAILURE;                           \

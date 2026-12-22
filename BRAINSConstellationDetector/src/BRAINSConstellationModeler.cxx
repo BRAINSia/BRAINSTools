@@ -107,7 +107,7 @@ main(int argc, char * argv[])
 
   const BRAINSUtils::StackPushITKDefaultNumberOfThreads TempDefaultNumberOfThreadsHolder(numberOfThreads);
 
-  if ((inputTrainingList.compare("") == 0) || (outputModel.compare("") == 0))
+  if ((inputTrainingList.empty()) || (outputModel.empty()))
   {
     std::cerr << "To run the program please specify the training filename and the "
               << "output outputModel filename." << std::endl;

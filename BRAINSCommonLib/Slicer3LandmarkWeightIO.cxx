@@ -36,7 +36,7 @@ WriteITKtoSlicer3LmkWts(const std::string & landmarksWeightFilename, const Landm
   std::stringstream lmkWeightStream;
   for (const auto & landmark : landmarks)
   {
-    if ((landmark.first).compare("") != 0)
+    if (!landmark.first.empty())
     {
       lmkWeightStream << landmark.first << "," << doubleConvert(landmark.second) << std::endl;
     }

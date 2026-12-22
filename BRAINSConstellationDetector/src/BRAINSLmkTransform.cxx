@@ -95,8 +95,8 @@ main(int argc, char * argv[])
   BRAINSRegisterAlternateIO();
 
   const BRAINSUtils::StackPushITKDefaultNumberOfThreads TempDefaultNumberOfThreadsHolder(numberOfThreads);
-  if ((inputMovingLandmarks.compare("") == 0) && (inputFixedLandmarks.compare("") == 0) &&
-      (inputMovingVolume.compare("") == 0) && (inputReferenceVolume.compare("") == 0))
+  if ((inputMovingLandmarks.empty()) && (inputFixedLandmarks.empty()) && (inputMovingVolume.empty()) &&
+      (inputReferenceVolume.empty()))
   {
     itkGenericExceptionMacro(<< "Please set inputMovingLandmarks, inputFixedLandmarks, "
                              << "inputMovingVolume, and inputReferenceVolume.");
@@ -155,7 +155,7 @@ main(int argc, char * argv[])
   }
 
   // Write output aligning transform
-  if (outputAffineTransform.compare("") != 0)
+  if (!outputAffineTransform.empty())
   {
     const auto writer = TransformWriterType::New();
     writer->SetInput(affine);
@@ -219,7 +219,7 @@ main(int argc, char * argv[])
   }
 
   // Write aligned image
-  if (outputResampledVolume.compare("") != 0)
+  if (!outputResampledVolume.empty())
   {
     const auto writer = ImageWriterType::New();
     writer->SetInput(resampler->GetOutput());
@@ -257,7 +257,7 @@ LoadLandmarks(const std::string & filename)
     {
       int               pos1 = line.find(',', 0);
       const std::string name = line.substr(0, pos1);
-      if (name.compare("CM") == 0) // exclude CM
+      if (name == "CM") // exclude CM
       {
         continue;
       }

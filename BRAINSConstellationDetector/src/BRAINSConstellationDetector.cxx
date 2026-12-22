@@ -44,7 +44,7 @@ main(int argc, char * argv[])
   // ------------------------------------
   // Verify input parameters
   std::cout << "Verifying input parameters..." << std::endl;
-  if (inputVolume.compare("") == 0)
+  if (inputVolume.empty())
   {
     std::cerr << "To run the program please specify the input volume filename." << std::endl;
     std::cerr << "Type " << argv[0] << " -h for more help." << std::endl;
@@ -52,9 +52,9 @@ main(int argc, char * argv[])
   }
 
   // Get a warning if none of the main output filename is specified
-  if ((outputVolume.compare("") == 0) && (outputResampledVolume.compare("") == 0) &&
-      (outputTransform.compare("") == 0) && (outputLandmarksInACPCAlignedSpace.compare("") == 0) &&
-      (outputLandmarksInInputSpace.compare("") == 0) && (outputUntransformedClippedVolume.compare("") == 0))
+  if ((outputVolume.empty()) && (outputResampledVolume.empty()) && (outputTransform.empty()) &&
+      (outputLandmarksInACPCAlignedSpace.empty()) && (outputLandmarksInInputSpace.empty()) &&
+      (outputUntransformedClippedVolume.empty()))
   {
     std::cout << "WARNING: None of the main output filename is specified!" << std::endl;
     std::cout << "Try to specify at least one of the following output filenames:" << std::endl;
@@ -67,7 +67,7 @@ main(int argc, char * argv[])
   }
 
   // set the template model to default
-  if (inputTemplateModel.compare("") == 0)
+  if (inputTemplateModel.empty())
   {
     std::string pathOut = itksys::SystemTools::FindProgram(argv[0]);
     if (pathOut.empty())

@@ -416,7 +416,7 @@ public:
         input >> Version;
 
         std::cout << "Input model file version: " << Version << std::endl;
-        if (Version.compare(BCDVersionString) != 0)
+        if (Version != BCDVersionString)
         {
           itkGenericExceptionMacro(<< "Input model file is outdated.\n"
                                    << "Input model file version: " << Version
@@ -432,7 +432,7 @@ public:
        */
       std::string name;
       input >> name;
-      while (name.compare("END") != 0)
+      while (name != "END")
       {
         input >> this->m_Radius[name];
         input >> this->m_Height[name];

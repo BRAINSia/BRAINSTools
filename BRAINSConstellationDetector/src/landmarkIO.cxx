@@ -447,7 +447,7 @@ WriteMRMLFile(const std::string &                                        outputM
   std::string       outputTransformFullFilename = "";
   std::string       outputTransformFilenameWithoutPath = "";
 
-  if (outputLandmarksInInputSpace.compare("") != 0)
+  if (!outputLandmarksInInputSpace.empty())
   {
     outputLandmarksInInputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpace);
     outputLandmarksInInputSpaceFullFilenameWithoutExtension =
@@ -457,7 +457,7 @@ WriteMRMLFile(const std::string &                                        outputM
       itksys::SystemTools::CollapseFullPath(outputLandmarksInInputSpaceFullFilenameWithoutExtension);
   }
 
-  if (outputLandmarksInOutputSpace.compare("") != 0)
+  if (!outputLandmarksInOutputSpace.empty())
   {
     outputLandmarksInOutputSpace = itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpace);
     outputLandmarksInOutputSpaceFullFilenameWithoutExtension =
@@ -467,19 +467,19 @@ WriteMRMLFile(const std::string &                                        outputM
       itksys::SystemTools::CollapseFullPath(outputLandmarksInOutputSpaceFullFilenameWithoutExtension);
   }
 
-  if (inputVolume.compare("") != 0)
+  if (!inputVolume.empty())
   {
     inputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(inputVolume);
     inputVolumeFilenameWithoutPath = itksys::SystemTools::GetFilenameName(inputVolumeFullFilename);
   }
 
-  if (outputVolume.compare("") != 0)
+  if (!outputVolume.empty())
   {
     outputVolumeFullFilename = itksys::SystemTools::CollapseFullPath(outputVolume);
     outputVolumeFilenameWithoutPath = itksys::SystemTools::GetFilenameName(outputVolumeFullFilename);
   }
 
-  if (outputTransform.compare("") != 0)
+  if (!outputTransform.empty())
   {
     outputTransformFullFilename = itksys::SystemTools::CollapseFullPath(outputTransform);
     outputTransformFilenameWithoutPath = itksys::SystemTools::GetFilenameName(outputTransformFullFilename);
@@ -558,7 +558,7 @@ WriteMRMLFile(const std::string &                                        outputM
        " parallelScale=\"1\"  activetag=\"vtkMRMLViewNode1\" ></Camera>  \n";
 
   // For fiducial landmarks in output space
-  if (outputLandmarksInOutputSpace.compare("") != 0)
+  if (!outputLandmarksInOutputSpace.empty())
   {
     myfile << "<FiducialList\n id=\"vtkMRMLFiducialListNode1\" name=\""
            << outputLandmarksInOutputSpaceFullFilenameWithoutExtension
@@ -591,7 +591,7 @@ WriteMRMLFile(const std::string &                                        outputM
   }
 
   // For fiducial landmarks in input space
-  if (outputLandmarksInInputSpace.compare("") != 0)
+  if (!outputLandmarksInInputSpace.empty())
   {
     myfile << "<FiducialList\n id=\"vtkMRMLFiducialListNode2\" name=\""
            << outputLandmarksInInputSpaceFullFilenameWithoutExtension
@@ -624,7 +624,7 @@ WriteMRMLFile(const std::string &                                        outputM
   }
 
   // For output volume
-  if (outputVolume.compare("") != 0)
+  if (!outputVolume.empty())
   {
     const auto reader = ReaderType::New();
     reader->SetFileName(outputVolumeFullFilename);
@@ -665,7 +665,7 @@ WriteMRMLFile(const std::string &                                        outputM
   }
 
   // For input volume
-  if (inputVolume.compare("") != 0)
+  if (!inputVolume.empty())
   {
     const auto reader = ReaderType::New();
     reader->SetFileName(inputVolumeFullFilename);
@@ -706,7 +706,7 @@ WriteMRMLFile(const std::string &                                        outputM
   }
 
   // For output transform
-  if (outputTransform.compare("") != 0)
+  if (!outputTransform.empty())
   {
     LandmarkIO::VersorTransformMatrixType tm = versorTransform->GetMatrix();
 

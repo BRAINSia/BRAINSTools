@@ -114,7 +114,7 @@ main(int argc, char * argv[])
       fileTag.erase(fileTag.length() - 1, 1); // trim tail ':'
     }
 
-    if (0 == tagStr.compare(fileTag))
+    if (fileTag == tagStr)
     {
       std::string sectionStr;
       for (int i = 0; i <= sectionIndex; ++i)
@@ -167,7 +167,7 @@ main(int argc, char * argv[])
       }
       else
       {
-        if (0 == verifyingValue.compare(valueStr))
+        if (valueStr == verifyingValue)
         {
           result = 0;
           break;

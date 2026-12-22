@@ -80,8 +80,7 @@ main(int argc, char * argv[])
   PARSE_ARGS;
   BRAINSRegisterAlternateIO();
 
-  if ((inputTrainingList.compare("") == 0) || (outputWeightsList.compare("") == 0) ||
-      (inputTemplateModel.compare("") == 0) || (llsModel.compare("") == 0))
+  if ((inputTrainingList.empty()) || (outputWeightsList.empty()) || (inputTemplateModel.empty()) || (llsModel.empty()))
   {
     std::cerr << "To run the program please specify the training list filename and the "
               << "output weight list filename."
@@ -127,7 +126,7 @@ main(int argc, char * argv[])
   std::vector<std::string> LandmarksNames;
   for (auto & it : LandmarksMapVector[0])
   {
-    if ((it.first).compare("") != 0)
+    if (!it.first.empty())
     {
       LandmarksNames.push_back(it.first);
       ++numNamedLandmarks;

@@ -132,7 +132,7 @@ WriteITKtoSlicer3LmkOldSlicer3(const std::string & landmarksFilename, const Land
 
   for (const auto & landmark : landmarks)
   {
-    if ((landmark.first).compare("") != 0)
+    if (!landmark.first.empty())
     {
       // NOTE: Slicer3 use RAS coordinate system to represent landmarks
       // but ITK landmarks are in LPS, so we need to negate the first two
@@ -180,7 +180,7 @@ WriteITKtoSlicer3LmkSlicer4(const std::string & landmarksFilename, const Landmar
   unsigned int      numNamedLandmarks = 0;
   for (const auto & landmark : landmarks)
   {
-    if ((landmark.first).compare("") != 0)
+    if (!landmark.first.empty())
     {
       // NOTE: Slicer4 Markups use RAS coordinate system to represent landmarks
       // but ITK landmarks are in LPS, so we need to negate the first two

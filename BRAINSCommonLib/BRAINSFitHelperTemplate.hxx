@@ -517,8 +517,8 @@ BRAINSFitHelperTemplate<FixedImageType, MovingImageType>::BRAINSFitHelperTemplat
   , m_MovingVolume2(nullptr)
   , m_FixedBinaryVolume(nullptr)
   , m_MovingBinaryVolume(nullptr)
-  , m_OutputFixedVolumeROI("")
-  , m_OutputMovingVolumeROI("")
+  , m_OutputFixedVolumeROI()
+  , m_OutputMovingVolumeROI()
   , m_NumberOfIterations(1, 1500)
   , m_MinimumStepLength(1, 0.005)
   , m_TransformType(1, "Rigid")
@@ -528,8 +528,8 @@ BRAINSFitHelperTemplate<FixedImageType, MovingImageType>::BRAINSFitHelperTemplat
   , m_RestoreState(nullptr)
   , m_CostMetricObject(nullptr)
   , m_SamplingStrategy(AffineRegistrationType::MetricSamplingStrategyEnum::NONE)
-  , m_SyNMetricType("")
-  , m_SaveState("")
+  , m_SyNMetricType()
+  , m_SaveState()
 
 {}
 

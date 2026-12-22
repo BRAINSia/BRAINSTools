@@ -39,22 +39,22 @@ BRAINSConstellationDetectorPrimary::BRAINSConstellationDetectorPrimary()
   , m_verbose(false)
   , m_inputTemplateModel(itksys::SystemTools::GetProgramPath(pathOut) + "/" + "T1.mdl")
   , m_llsModel(itksys::SystemTools::GetProgramPath(pathOut) + "/" + "LLSModel.h5")
-  , m_inputVolume("")
-  , m_outputVolume("")
-  , m_outputResampledVolume("")
-  , m_outputTransform("")
-  , m_outputLandmarksInInputSpace("")
-  , m_outputLandmarksInACPCAlignedSpace("")
-  , m_outputMRML("")
-  , m_outputVerificationScript("")
-  , m_outputUntransformedClippedVolume("")
-  , orig_lmks_filename("")
-  , m_writeBranded2DImage("")
+  , m_inputVolume()
+  , m_outputVolume()
+  , m_outputResampledVolume()
+  , m_outputTransform()
+  , m_outputLandmarksInInputSpace()
+  , m_outputLandmarksInACPCAlignedSpace()
+  , m_outputMRML()
+  , m_outputVerificationScript()
+  , m_outputUntransformedClippedVolume()
+  , orig_lmks_filename()
+  , m_writeBranded2DImage()
   , m_backgroundFillValueString("0")
   , m_interpolationMode("Linear")
-  , m_atlasVolume("")
-  , m_atlasLandmarks("")
-  , m_atlasLandmarkWeights("")
+  , m_atlasVolume()
+  , m_atlasLandmarks()
+  , m_atlasLandmarkWeights()
   , m_rescaleIntensitiesOutputRange{ 40, 4000 }
   , m_resultsDir("./")
 {
@@ -201,7 +201,7 @@ BRAINSConstellationDetectorPrimary::Compute()
       // Now looking for file encoded as meta data in header.
       const char * const              metaDataEMSP_FCSVName = "EMSP_FCSV_FILENAME";
       const itk::MetaDataDictionary & dict = reader->GetOutput()->GetMetaDataDictionary();
-      std::string                     ImageMetaDataEMSPFileOverride = "";
+      std::string                     ImageMetaDataEMSPFileOverride;
       // if it exists and the string matches what we put in on the image to write, AOK.
       if (itk::ExposeMetaData<std::string>(dict, metaDataEMSP_FCSVName, ImageMetaDataEMSPFileOverride) != false)
       {
@@ -453,7 +453,7 @@ BRAINSConstellationDetectorPrimary::Compute()
     std::cout << "The output rigid transform file is written." << std::endl;
   }
 
-  std::string preferedOutputReferenceImage = "";
+  std::string preferedOutputReferenceImage;
   if (!this->m_outputVolume.empty())
   {
     preferedOutputReferenceImage = this->m_outputVolume;

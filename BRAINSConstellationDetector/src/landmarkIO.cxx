@@ -438,14 +438,14 @@ WriteMRMLFile(const std::string &                                        outputM
   using ReaderType = itk::ImageFileReader<ImageType>;
 
   const std::string mrmlFullFilename = itksys::SystemTools::CollapseFullPath(outputMRML);
-  std::string       outputLandmarksInInputSpaceFullFilenameWithoutExtension = "";
-  std::string       outputLandmarksInOutputSpaceFullFilenameWithoutExtension = "";
-  std::string       inputVolumeFullFilename = "";
-  std::string       inputVolumeFilenameWithoutPath = "";
-  std::string       outputVolumeFullFilename = "";
-  std::string       outputVolumeFilenameWithoutPath = "";
-  std::string       outputTransformFullFilename = "";
-  std::string       outputTransformFilenameWithoutPath = "";
+  std::string       outputLandmarksInInputSpaceFullFilenameWithoutExtension;
+  std::string       outputLandmarksInOutputSpaceFullFilenameWithoutExtension;
+  std::string       inputVolumeFullFilename;
+  std::string       inputVolumeFilenameWithoutPath;
+  std::string       outputVolumeFullFilename;
+  std::string       outputVolumeFilenameWithoutPath;
+  std::string       outputTransformFullFilename;
+  std::string       outputTransformFilenameWithoutPath;
 
   if (!outputLandmarksInInputSpace.empty())
   {

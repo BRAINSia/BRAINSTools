@@ -126,7 +126,7 @@ main(int argc, char * argv[])
     /**  Get  the  inputs. */
     std::string       input = argv[1];
     const std::string outputFileName = argv[2];
-    std::string       outputPixelComponentType = "";
+    std::string       outputPixelComponentType;
     if (argc >= 4)
     {
       outputPixelComponentType = argv[3];

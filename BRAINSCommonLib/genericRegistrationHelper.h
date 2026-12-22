@@ -289,7 +289,7 @@ public:
     //             --debugLevel 7 or greater, and it should write the 3D
     // JointPDF image to the debugOutputDirectory
     //             location.
-    std::string debugOutputDirectory("");
+    std::string debugOutputDirectory;
     if (optimizer->GetCurrentIteration() < 5 // Only do first 4 of each iteration
         && itksys::SystemTools::GetEnv("DEBUG_JOINTHISTOGRAM_DIR", debugOutputDirectory) &&
         !debugOutputDirectory.empty())

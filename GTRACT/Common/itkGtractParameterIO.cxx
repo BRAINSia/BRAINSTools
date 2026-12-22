@@ -43,7 +43,7 @@ namespace itk
 {
 GtractParameterIO ::GtractParameterIO()
   : m_Directions()
-  , m_FileName("")
+  , m_FileName()
 {}
 
 void

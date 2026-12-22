@@ -453,7 +453,7 @@ DCMTKFileReader::GetElementLO(const unsigned short       group,
   OFString ofString;
   for (unsigned long i = 0; loItem->getOFString(ofString, i) == EC_Normal; ++i)
   {
-    std::string targetStr = "";
+    std::string targetStr;
     for (char j : ofString)
     {
       targetStr += j;

@@ -157,7 +157,7 @@ public:
   // LandmarksMapType needs ostream overloads for macro to work
   // when buildng in debug mode itkSetMacro( forced_orig_lmks, LandmarksMapType );
   virtual void
-  Setforced_orig_lmks(const LandmarksMapType _arg)
+  Setforced_orig_lmks(const LandmarksMapType & _arg)
   {
     if (this->m_forced_orig_lmks != _arg)
     {

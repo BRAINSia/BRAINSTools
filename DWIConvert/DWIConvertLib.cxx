@@ -11,7 +11,7 @@
 #include "dcmtk/dcmdata/dcrledrg.h"
 #include "itksys/SystemTools.hxx"
 
-const std::string emptyString(""); // A named empty string
+const std::string emptyString; // A named empty string
 
 DWIConvert::DWIConvert()
   : m_inputFileType{}
@@ -513,7 +513,7 @@ DWIConvert::getConverter() const
 std::string
 detectOuputVolumeType(const std::string & outputVolume)
 {
-  std::string       outputFileType = "";
+  std::string       outputFileType;
   const std::string outputExt = itksys::SystemTools::GetFilenameExtension(outputVolume);
   if (std::string::npos != outputExt.rfind(".nii"))
   {

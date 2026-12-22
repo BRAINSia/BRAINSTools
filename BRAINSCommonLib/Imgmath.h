@@ -250,33 +250,24 @@ ImageDivideConstant(const typename ImageType::Pointer & input, const double deno
   return DivImage;
 }
 
-template <typename ImageType>
-void
-ImageSqrtValue(typename ImageType::Pointer Output, const typename ImageType::Pointer & Input)
-{
-  auto image = ImageType::New();
-  image->SetRegions(Input->GetLargestPossibleRegion());
-  image->CopyInformation(Input);
-  image->Allocate();
-  using ConstRegionIteratorType = typename itk::ImageRegionConstIterator<ImageType>;
-  using RegionIteratorType = typename itk::ImageRegionIterator<ImageType>;
-  ConstRegionIteratorType in(Input, Input->GetLargestPossibleRegion());
-  RegionIteratorType      out(image, image->GetLargestPossibleRegion());
-  for (in.GoToBegin(), out.GoToBegin(); !in.IsAtEnd(); ++in, ++out)
-  {
-    out.Set(static_cast<typename ImageType::PixelType>(in.Get()));
-  }
-
-  Output = image;
-}
-
+/* ImageSqrtValue computes the square root at every pixel location. */
 template <typename ImageType>
 typename ImageType::Pointer
 ImageSqrtValue(const typename ImageType::Pointer & input)
 {
-  typename ImageType::Pointer rval;
-  ImageSqrtValue<ImageType>(rval, input);
-  return rval;
+  using FilterType = itk::SqrtImageFilter<ImageType, ImageType>;
+  auto filter = FilterType::New();
+  filter->SetInput(input);
+  filter->Update();
+  typename ImageType::Pointer image = filter->GetOutput();
+  return image;
+}
+
+template <typename ImageType>
+void
+ImageSqrtValue(typename ImageType::Pointer & output, const typename ImageType::Pointer & input)
+{
+  output = ImageSqrtValue<ImageType>(input);
 }
 
 #endif

@@ -49,7 +49,8 @@ set_target_properties(gtractCoregBvaluesTests PROPERTIES FOLDER ${MODULE_FOLDER}
 add_dependencies(gtractCoregBvaluesTests gtractCoregBvalues)
 
 
-# Runs to completion only: no baseline exists for the coregistered output.
+# Runs to completion only: no baseline exists for the coregistered output, so
+# a few iterations per volume are enough and keep the sanitizer run in time.
 set(GTRACTTestName gtractCoregBvalues_Test)
 ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${GTRACTTestName}
   COMMAND ${LAUNCH_EXE} $<TARGET_FILE:gtractCoregBvaluesTests>
@@ -59,6 +60,7 @@ ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME $
   --fixedVolumeIndex 0
   --debugLevel 0
   --eddyCurrentCorrection
+  --numberOfIterations 5
   --relaxationFactor 0.25
   --maximumStepSize 0.1
   --outputVolume ${CMAKE_CURRENT_BINARY_DIR}/${GTRACTTestName}.test.nrrd

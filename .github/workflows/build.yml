@@ -633,7 +633,8 @@ jobs:
           ASAN_OPTIONS: detect_leaks=0:detect_container_overflow=0:halt_on_error=1:abort_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: |
-          ctest --output-on-failure --timeout 1800 -j ${{ matrix.config.parallel }} \
+          # BRAINSAlignMSPTest_T1 can exceed 30 minutes when instrumented.
+          ctest --output-on-failure --timeout 3600 -j ${{ matrix.config.parallel }} \
             -E "${CTEST_EXCLUDE_REGEX}|${SANITIZER_EXCLUDE_REGEX}"
 
       - name: Summarize failure

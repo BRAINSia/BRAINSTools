@@ -36,7 +36,8 @@ main(int argc, char * argv[])
 
   // There is some multi-threading problem that has EXTREEME performance degredation
   // when numberOfThreads is greater than 4.
-  const int                                             hack_max_num_threads = std::max(4, numberOfThreads);
+  constexpr int max_num_threads = 4;
+  const int hack_max_num_threads = numberOfThreads > 0 ? std::min(max_num_threads, numberOfThreads) : max_num_threads;
   const BRAINSUtils::StackPushITKDefaultNumberOfThreads TempDefaultNumberOfThreadsHolder(hack_max_num_threads);
 
   const std::string Version(BCDVersionString);

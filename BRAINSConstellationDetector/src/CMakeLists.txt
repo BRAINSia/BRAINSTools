@@ -28,7 +28,6 @@ endif()
 set(ALL_PROGS_LIST
   BRAINSConstellationModeler
   BRAINSLinearModelerEPCA
-  BRAINSConstellationDetector
   BRAINSAlignMSP
   BRAINSClipInferior
   BRAINSTrimForegroundInDirection
@@ -43,6 +42,8 @@ set(ALL_PROGS_LIST
   BRAINSConstellationLandmarksTransform
   # ComputeReflectiveCorrelationMetric # --A debugging program, should be compiled when needed.
   )
+StandardBRAINSBuildMacro(NAME BRAINSConstellationDetector PREFER_POOL_THREADER
+  TARGET_LIBRARIES landmarksConstellationCOMMONLIB ${VTK_LIBRARIES})
 foreach(prog ${ALL_PROGS_LIST})
   StandardBRAINSBuildMacro(NAME ${prog} TARGET_LIBRARIES landmarksConstellationCOMMONLIB ${VTK_LIBRARIES})
 endforeach()

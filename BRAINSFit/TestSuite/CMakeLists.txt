@@ -1652,4 +1652,5 @@ endif()
 
 # Declare per-test CPU consumption so CTest manages parallelism natively.
 get_property(_all_tests DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY TESTS)
-set_tests_properties(${_all_tests} PROPERTIES PROCESSORS 3)
+# The test driver bypasses the BRAINSFit executable's wrapper, so select its threader here.
+set_tests_properties(${_all_tests} PROPERTIES PROCESSORS 3 ENVIRONMENT "ITK_GLOBAL_DEFAULT_THREADER=Pool")

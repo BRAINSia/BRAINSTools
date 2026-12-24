@@ -12,6 +12,7 @@ if(NOT StandardBRAINSBuildMacro)
   macro(StandardBRAINSBuildMacro)
     set(options
       EXECUTABLE_ONLY
+      PREFER_POOL_THREADER
     )
     set(oneValueArgs
       NAME
@@ -36,6 +37,13 @@ if(NOT StandardBRAINSBuildMacro)
       unset(BRAINSTools_EXECUTABLE_ONLY)
     endif()
 
+    # SEMMacroBuildCLI ignores its CLI_LIBRARY_WRAPPER_CXX argument and reads this variable, which a host may own.
+    unset(_brains_sem_wrapper_set)
+    if(BRAINS_SEM_PREFER_POOL_THREADER AND NOT DEFINED SlicerExecutionModel_CLI_LIBRARY_WRAPPER_CXX)
+      set(SlicerExecutionModel_CLI_LIBRARY_WRAPPER_CXX "${BRAINSCommonLib_BUILDSCRIPTS_DIR}/PoolThreaderLibraryWrapper.cxx")
+      set(_brains_sem_wrapper_set TRUE)
+    endif()
+
     SEMMacroBuildCLI(
       NAME "${BRAINS_SEM_NAME}"
         ${BRAINSTools_EXECUTABLE_ONLY}
@@ -51,6 +59,9 @@ if(NOT StandardBRAINSBuildMacro)
         INSTALL_ARCHIVE_DESTINATION ${BRAINSTools_CLI_INSTALL_ARCHIVE_DESTINATION}
     #    VERBOSE
     )
+    if(_brains_sem_wrapper_set)
+      unset(SlicerExecutionModel_CLI_LIBRARY_WRAPPER_CXX)
+    endif()
   endmacro()
 endif()
 

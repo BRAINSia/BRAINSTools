@@ -37,12 +37,12 @@ configure_file(
   )
 
 set(ALL_PROGS_LIST
-  BRAINSFit
   PerformMetricTest
   )
 
 set(BRAINSFitLibraries BRAINSCommonLib ${ANTS_LIBS} ${BRAINSFit_ITK_LIBRARIES})
 DebugImageViewerLibAdditions(BRAINSFitLibraries)
+StandardBRAINSBuildMacro(NAME BRAINSFit PREFER_POOL_THREADER TARGET_LIBRARIES ${BRAINSFitLibraries})
 foreach(prog ${ALL_PROGS_LIST})
   StandardBRAINSBuildMacro(NAME ${prog} TARGET_LIBRARIES ${BRAINSFitLibraries})
 endforeach()

@@ -72,6 +72,23 @@ set_target_properties(ImgmathGTest PROPERTIES
   FOLDER ${MODULE_FOLDER})
 gtest_discover_tests(ImgmathGTest DISCOVERY_TIMEOUT 120)
 
+add_executable(PoolThreaderWrapperTest PoolThreaderWrapperTest.cxx
+  ${BRAINSCommonLib_BUILDSCRIPTS_DIR}/PoolThreaderLibraryWrapper.cxx)
+target_link_libraries(PoolThreaderWrapperTest PRIVATE BRAINSCommonLib)
+set_target_properties(PoolThreaderWrapperTest PROPERTIES
+  COMPILE_DEFINITIONS MODULE_STATIC
+  RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/testbin
+  FOLDER ${MODULE_FOLDER})
+set(_clean_threader_env ${CMAKE_COMMAND} -E env --unset=ITK_GLOBAL_DEFAULT_THREADER --unset=ITK_USE_THREADPOOL)
+add_test(NAME PoolThreaderWrapper_Default
+  COMMAND ${_clean_threader_env} $<TARGET_FILE:PoolThreaderWrapperTest> Pool)
+add_test(NAME PoolThreaderWrapper_HonorsUser
+  COMMAND ${_clean_threader_env} ITK_GLOBAL_DEFAULT_THREADER=platform $<TARGET_FILE:PoolThreaderWrapperTest> Platform)
+add_test(NAME PoolThreaderWrapper_HonorsDeprecatedVariable
+  COMMAND ${_clean_threader_env} ITK_USE_THREADPOOL=OFF $<TARGET_FILE:PoolThreaderWrapperTest> Platform)
+add_test(NAME PoolThreaderWrapper_Misspelled
+  COMMAND ${_clean_threader_env} ITK_GLOBAL_DEFAULT_THREADER=TTB $<TARGET_FILE:PoolThreaderWrapperTest> Pool)
+
 add_executable( itkResampleInPlaceImageFilterTest itkResampleInPlaceImageFilterTest.cxx)
 set_target_properties(itkResampleInPlaceImageFilterTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/testbin)
 target_link_libraries( itkResampleInPlaceImageFilterTest PRIVATE BRAINSCommonLib)

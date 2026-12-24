@@ -73,6 +73,7 @@ jobs:
         id: legs
         shell: bash
         env:
+          EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           python3 - <<'PY'
@@ -103,6 +104,9 @@ jobs:
                   "arch_flags": "-mcpu=apple-m1",
               },
           ]
+          # GitHub-hosted macOS runners are scarce, and a job that never gets one fails the run.
+          if os.environ["EVENT"] not in ("push", "workflow_dispatch"):
+              platforms = [p for p in platforms if p["os"] != "macos-latest"]
           legs = []
           if not nightly:
               legs += [dict(p, itk_ref="") for p in platforms]

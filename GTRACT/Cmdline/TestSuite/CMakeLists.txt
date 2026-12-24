@@ -122,7 +122,12 @@ set(DWITestFileDir ${DWIConvert_BINARY_DIR})
 #        )
 
 if(USE_DWIConvert)  #dependancy needed for data creation
+# gtractConcatDwi writes PhilipsAchieva1_convert.nrrd to its working directory, so parallel tests must not share one.
+foreach(concat_test Concat_Dicom Concat_multi_Dicom)
+  file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${GTRACTTestName}_${concat_test})
+endforeach()
 add_test(NAME ${GTRACTTestName}_Concat_Dicom
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${GTRACTTestName}_Concat_Dicom
         COMMAND ${LAUNCH_EXE} $<TARGET_FILE:gtractConcatDwiTests>
         gtractConcatDwiTest
         --inputVolume ${DWITestFileDir}/PhilipsAchieva1,${DWITestFileDir}/PhilipsAchieva1
@@ -132,6 +137,7 @@ set_property(TEST ${GTRACTTestName}_Concat_Dicom APPEND PROPERTY DEPENDS Uncompr
 
 # new added test case for GTRACT to support multi Dicom
 add_test(NAME ${GTRACTTestName}_Concat_multi_Dicom
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${GTRACTTestName}_Concat_multi_Dicom
         COMMAND ${LAUNCH_EXE} $<TARGET_FILE:gtractConcatDwiTests>
         gtractConcatDwiTest
         --inputVolume ${DWITestFileDir}/PhilipsAchieva1,${DWITestFileDir}/PhilipsAchieva1,${DWITestFileDir}/PhilipsAchieva1

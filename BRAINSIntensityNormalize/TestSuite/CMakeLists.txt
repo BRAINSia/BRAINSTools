@@ -1,0 +1,10 @@
+include(BRAINSToolsGTest)
+brainstools_enable_gtest()
+add_executable(BRAINSIntensityNormalizeGTest BRAINSIntensityNormalizeGTest.cxx)
+target_include_directories(BRAINSIntensityNormalizeGTest PRIVATE ${BRAINSTools_SOURCE_DIR}/BRAINSCommonLib/TestSuite)
+target_compile_definitions(BRAINSIntensityNormalizeGTest PRIVATE BRAINSINTENSITYNORMALIZE_TEST_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+target_link_libraries(BRAINSIntensityNormalizeGTest PRIVATE BRAINSIntensityNormalizeLib BRAINSCommonLib GTest::gtest_main)
+set_target_properties(BRAINSIntensityNormalizeGTest PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/testbin)
+include(GoogleTest)
+gtest_discover_tests(BRAINSIntensityNormalizeGTest DISCOVERY_TIMEOUT 120)

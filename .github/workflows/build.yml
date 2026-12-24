@@ -58,9 +58,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Tests that exceed CI time limits or diverge between compilers; shared by the
-  # normal and sanitizer test steps.  CMake/CTestCustom.cmake.in also ignores the BCD tests.
-  CTEST_EXCLUDE_REGEX: '^(BCD|chk_.*BCD|BRAINSABCSmallTest|BRAINSFitTest_RigidRotationNoMasks|BRAINSPosteriorToContinuousClassTest|BRAINSCreateLabelMapFromProbabilityMapsTest|BRAINSFitTest_ScaleTranslationRescaleHeadMasksNoInit)'
+  # Too slow, needs data CI does not install, or diverges between compilers; see CMake/CTestCustom.cmake.in.
+  CTEST_EXCLUDE_REGEX: '^(BRAINSABCSmallTest|BRAINSFitTest_RigidRotationNoMasks|BRAINSPosteriorToContinuousClassTest|BRAINSCreateLabelMapFromProbabilityMapsTest|BRAINSFitTest_ScaleTranslationRescaleHeadMasksNoInit)'
+  # Each of these runs a full landmark detection.
+  SANITIZER_EXCLUDE_REGEX: '^(BCDTest|chk_.*BCDTest)'
 
 jobs:
   setup:
@@ -544,19 +545,6 @@ jobs:
         # mask test failures from the GitHub Actions status check, causing the
         # PR to show a green checkmark despite failing tests.
         run: |
-          # Exclude slow BCD (BRAINSConstellationDetector) tests via -E as a
-          # belt-and-suspenders guard alongside CTEST_CUSTOM_TESTS_IGNORE in
-          # CMake/CTestCustom.cmake.in.  The regex covers:
-          #   ^BCD         — primary BCD tests (BCDTest_*, BCDTestForLandmarkCompare)
-          #   ^chk_.*BCD   — checker tests (chk_BCDTest_*, chk_a_BCDTest*,
-          #                  chk_i_BCDTest*) that abort when their BCD parent
-          #                  was excluded and no output file was produced.
-          # All BCD tests exceeded 5 minutes on GitHub-hosted runners
-          # (worst: BCDTestForLandmarkCompare = 75 min).
-          # Exclusion regex: tests that exceed 5 minutes on CI runners.
-          # Timings measured locally on macOS arm64; CI is ~6x slower.
-          #   BRAINSABCSmallTest          91.5 s local -> ~550 s (9 min) CI
-          #   BCD tests + checkers:       already excluded (75-4531 s on CI)
           ctest -D ExperimentalTest --schedule-random --output-on-failure \
             -j ${{ matrix.config.parallel }} \
             -E "${CTEST_EXCLUDE_REGEX}"
@@ -646,7 +634,7 @@ jobs:
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: |
           ctest --output-on-failure --timeout 1800 -j ${{ matrix.config.parallel }} \
-            -E "${CTEST_EXCLUDE_REGEX}"
+            -E "${CTEST_EXCLUDE_REGEX}|${SANITIZER_EXCLUDE_REGEX}"
 
       - name: Summarize failure
         if: failure()

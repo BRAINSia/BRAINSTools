@@ -213,6 +213,7 @@ set(BCDTestName BCD_HELP_TEST)
 ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
   COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --help
    )
 
@@ -225,6 +226,7 @@ set(BCDTestName BCDTest_ForceRPPoint)
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
     COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --forceRPPoint 0.44,7.27,1.97
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
@@ -249,14 +251,13 @@ set(BCDTestName BCDTest_ForceACPoint)
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
     COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --forceACPoint 0.72,30.01,18.95
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
     --outputLandmarksInInputSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_InputSpace.fcsv
     )
-   set_tests_properties(BCDTest_ForceACPoint PROPERTIES TIMEOUT 3000  ## Set extra long for dashboard testing.
-                                                        PROCESSORS ${_brainstools_test_nproc})
 
   set(PARENT_TEST BCDTest_ForceACPoint)
   set(BCDTestName chk_${PARENT_TEST})
@@ -275,6 +276,7 @@ set(BCDTestName BCDTest_ForcePCPoint)
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
     COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --forcePCPoint 1.54,1.64,14.32
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
@@ -299,6 +301,7 @@ set(BCDTestName BCDTest_ForceVN4Point)
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
     COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --forceVN4Point 0,-20.60,-12.81
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
@@ -329,6 +332,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -345,6 +349,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -361,6 +366,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -381,6 +387,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
 #       that are compariable to the reference data set
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -397,6 +404,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -413,6 +421,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -429,6 +438,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -444,6 +454,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareRadiusTolerance 5
     --compareNumberOfPixelsTolerance 20
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputUntransformedClippedVolume
     ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
@@ -461,6 +472,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -478,6 +490,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 25
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -494,6 +507,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -510,6 +524,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -527,6 +542,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -544,6 +560,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -561,6 +578,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -570,7 +588,6 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --rVN4 10
     --rac 10
     --rpc 10)
-  set_tests_properties(BCDTest_rVN4-rpc-rac-rmpj PROPERTIES PROCESSORS ${_brainstools_test_nproc})
 
   set(BCDTestName BCDTest_T1_outputVolume)
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
@@ -585,6 +602,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
 #       minor numerical differences in the origin/spaceing/directioncos
 #       that are compariable to the reference data set
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -600,6 +618,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 20
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -618,12 +637,12 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --compareNumberOfPixelsTolerance 500
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
     --writeBranded2DImage ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.png)
-  set_tests_properties(BCDTest_writeBranded2DImage PROPERTIES PROCESSORS ${_brainstools_test_nproc})
 
 if (0)
   set(BCDTestName BCDTest_inputLandmarksEMSP)
@@ -636,6 +655,7 @@ if (0)
     --compareNumberOfPixelsTolerance 0
 
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/2_EMSP.nrrd}
     --outputResampledVolume ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.nrrd
     --outputLandmarksInACPCAlignedSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_lmk_acpc.fcsv
@@ -650,6 +670,7 @@ endif()
   ExternalData_add_test( ${BRAINSTools_ExternalData_DATA_MANAGEMENT_TARGET} NAME ${BCDTestName}
     COMMAND ${LAUNCH_EXE} $<TARGET_FILE:BRAINSConstellationDetectorTestDriver>
     BRAINSConstellationDetectorTest
+    --numberOfThreads 1
     --inputVolume DATA{${TestData_DIR}/T1.nii.gz}
     --LLSModel DATA{${TestData_DIR}/Transforms_h5/LLSModel_50Lmks.${XFRM_EXT}}
     --inputTemplateModel DATA{${TestData_DIR}/T1_50Lmks.mdl}
@@ -658,7 +679,7 @@ endif()
     --outputLandmarksInInputSpace ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_InputSpace_aligned.fcsv
     --outputVerificationScript ${CMAKE_CURRENT_BINARY_DIR}/${BCDTestName}_aligned.sh
     )
-  set_tests_properties(${BCDTestName} PROPERTIES TIMEOUT 9876 PROCESSORS ${_brainstools_test_nproc})
+  set_tests_properties(${BCDTestName} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName})
 
   set(PARENT_TEST BCDTestForLandmarkCompare)
   set(BCDTestName chk_a_${PARENT_TEST})
@@ -669,8 +690,7 @@ endif()
     --weights ${TestData_DIR}/weight_tolerance.wts
     --tolerance 3.248 # The images are 1.875x1.875x2.4 in the test suite, so a large tolerance is needed
     )
-  set_tests_properties(${BCDTestName} PROPERTIES FIXTURES_REQUIRED BCD_${BCDTestName} )
-set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName} )
+  set_tests_properties(${BCDTestName} PROPERTIES FIXTURES_REQUIRED BCD_${PARENT_TEST})
 
 
   set(PARENT_TEST BCDTestForLandmarkCompare)
@@ -682,8 +702,7 @@ set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName}
     --weights ${TestData_DIR}/weight_tolerance.wts
     --tolerance 3.248 # The images are 1.875x1.875x2.4 in the test suite, so a large tolerance is needed
     )
-  set_tests_properties(${BCDTestName} PROPERTIES FIXTURES_REQUIRED BCD_${BCDTestName} )
-set_tests_properties(${PARENT_TEST} PROPERTIES FIXTURES_SETUP BCD_${BCDTestName} )
+  set_tests_properties(${BCDTestName} PROPERTIES FIXTURES_REQUIRED BCD_${PARENT_TEST})
 
 
   #set(PARENT_TEST BCDTestForLandmarkCompare)

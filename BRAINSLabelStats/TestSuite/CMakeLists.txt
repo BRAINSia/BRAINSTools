@@ -1,0 +1,10 @@
+include(BRAINSToolsGTest)
+brainstools_enable_gtest()
+add_executable(BRAINSLabelStatsGTest BRAINSLabelStatsGTest.cxx)
+target_include_directories(BRAINSLabelStatsGTest PRIVATE ${BRAINSTools_SOURCE_DIR}/BRAINSCommonLib/TestSuite)
+target_compile_definitions(BRAINSLabelStatsGTest PRIVATE BRAINSLABELSTATS_TEST_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+target_link_libraries(BRAINSLabelStatsGTest PRIVATE BRAINSLabelStatsLib BRAINSCommonLib GTest::gtest_main)
+set_target_properties(BRAINSLabelStatsGTest PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/testbin)
+include(GoogleTest)
+gtest_discover_tests(BRAINSLabelStatsGTest DISCOVERY_TIMEOUT 120)

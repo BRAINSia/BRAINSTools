@@ -42,6 +42,11 @@ main(int argc, char * argv[])
                  "in this configuration.";
     exit(-1);
   }
+  if (inputVolume.empty() && inputMask.empty())
+  {
+    std::cerr << "ERROR: --inputVolume or --inputMask is required to locate the face." << std::endl;
+    return EXIT_FAILURE;
+  }
 
   // STEP 1: Using all the anatomical images for this session, generate a label mask defining
   // regions that are 0= in all the images
@@ -174,8 +179,8 @@ main(int argc, char * argv[])
                        ) ||
                      (
                        // Now remove LE eye boxes
-                       (maskpnt[PA] < (RE_pnt[PA] + approx_eye_radius)) && // anterior to back of eye
-                       (maskpnt[SI] < (RE_pnt[SI] + approx_eye_radius)) && // in si eye region
+                       (maskpnt[PA] < (LE_pnt[PA] + approx_eye_radius)) && // anterior to back of eye
+                       (maskpnt[SI] < (LE_pnt[SI] + approx_eye_radius)) && // in si eye region
                        (maskpnt[LR] > (LE_pnt[LR] - approx_eye_radius)))   // lateral to eye
             )
             {

@@ -1,0 +1,88 @@
+name: Re-run jobs that never got a runner
+
+# GitHub cancels a job that no hosted runner accepts within 15 minutes, which fails the CI run.
+# Runs with any other failure are left for a person.
+
+on:
+  schedule:
+    - cron: '47 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List the runs without re-running them'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write           # required to re-run jobs
+      checks: read             # required to read why a job was cancelled
+      pull-requests: read      # required to skip closed pull requests
+    steps:
+      - name: Re-run CI jobs that were never assigned a runner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          MAX_ATTEMPTS: '4'
+          MAX_AGE_HOURS: '24'
+        run: |
+          set -euo pipefail
+          SINCE=$(date -u -d "${MAX_AGE_HOURS} hours ago" +%Y-%m-%dT%H:%M:%SZ)
+
+          gh api --paginate "repos/${REPO}/pulls?state=open&per_page=100" --jq '.[].head.sha' > open-heads.txt
+
+          # Only the newest run of each branch and event matters; superseded commits are skipped.
+          gh api "repos/${REPO}/actions/workflows/build.yml/runs?per_page=100&created=>=${SINCE}" \
+            --jq '[.workflow_runs[]]
+                  | group_by([.head_repository.full_name, .head_branch, .event])
+                  | map(max_by(.run_number))[]
+                  | select(.status == "completed" and .conclusion == "failure")
+                  | [.id, .run_attempt, .event, .head_sha, .head_branch] | @tsv' > runs.tsv
+
+          while IFS=$'\t' read -r run attempt event sha branch; do
+            label="run ${run} (${event} on ${branch}, attempt ${attempt})"
+            if [ "${event}" = "pull_request" ] && ! grep -qxF "${sha}" open-heads.txt; then
+              echo "skip ${label}: not the head of an open pull request"
+              continue
+            fi
+            if [ "${attempt}" -ge "${MAX_ATTEMPTS}" ]; then
+              echo "skip ${label}: already tried ${MAX_ATTEMPTS} times"
+              continue
+            fi
+
+            gh api "repos/${REPO}/actions/runs/${run}/jobs?per_page=100" \
+              --jq '.jobs[]
+                    | select(.conclusion | IN("success", "skipped", "neutral") | not)
+                    | [.id, .conclusion, (.steps | length)] | @tsv' > jobs.tsv
+
+            unassigned=0
+            other=0
+            while IFS=$'\t' read -r job conclusion steps; do
+              if [ "${conclusion}" = "cancelled" ] && [ "${steps}" -eq 0 ] &&
+                gh api "repos/${REPO}/check-runs/${job}/annotations" --jq '.[].message' |
+                  grep -F 'not acquired by Runner' > /dev/null; then
+                unassigned=$((unassigned + 1))
+              else
+                other=$((other + 1))
+              fi
+            done < jobs.tsv
+
+            if [ "${unassigned}" -eq 0 ] || [ "${other}" -gt 0 ]; then
+              echo "skip ${label}: ${unassigned} without a runner, ${other} failed for another reason"
+            elif [ "${DRY_RUN}" = "true" ]; then
+              echo "would re-run ${label}: ${unassigned} without a runner"
+            else
+              echo "re-run ${label}: ${unassigned} without a runner"
+              gh api -X POST "repos/${REPO}/actions/runs/${run}/rerun-failed-jobs" > /dev/null
+            fi
+          done < runs.tsv

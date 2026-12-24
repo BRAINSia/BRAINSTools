@@ -17,8 +17,6 @@
         "CMAKE_OSX_DEPLOYMENT_TARGET" :{ "type" : "STRING", "value" : "12.3" },
         "CMAKE_INSTALL_LIBDIR" : { "type" : "STRING", "value" : "lib" },
         "CMAKE_INSTALL_PREFIX_SET": { "type" : "BOOL", "value": "ON" },
-        "CMAKE_CXX_FLAGS": {"type": "STRING", "value": "-march=native -mtune=native" },
-        "CMAKE_C_FLAGS": {"type": "STRING", "value": "-march=native -mtune=native" },
         "BRAINSTools_REQUIRES_FFTW": { "type": "BOOL", "value" : "ON" },
         "BRAINSTools_REQUIRES_TBB": { "type": "BOOL", "value" : "OFF" },
         "BRAINSTools_REQUIRES_VTK": { "type": "BOOL", "value" : "OFF" },

@@ -415,13 +415,13 @@ function(check_compiler_optimization_flags c_optimization_flags_var cxx_optimiza
     set(cxx_flags "")
 
     # Check this list on both C and C++ compilers
-    set(InstructionSetOptimizationFlags
-       # https://gcc.gnu.org/onlinedocs/gcc-4.8.0/gcc/i386-and-x86_002d64-Options.html
-       # NOTE the corei7 release date was 2008
-       -mtune=native # Tune the code for the computer used compile ITK, but allow running on generic cpu archetectures
-       ## use corei7-avx for ARGON cluster builds
-       -march=native # Use ABI settings to support corei7 (circa 2008 ABI feature sets, corei7-avx circa 2013)
-       )
+    if(BRAINSTools_OPTIMIZE_FOR_HOST)
+      set(InstructionSetOptimizationFlags -mtune=native -march=native)
+    elseif(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
+      set(InstructionSetOptimizationFlags -mcpu=apple-m1)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+      set(InstructionSetOptimizationFlags -march=x86-64-v3 -mtune=generic)
+    endif()
   endif()
   set(c_and_cxx_flags ${InstructionSetOptimizationFlags})
 
@@ -432,25 +432,47 @@ function(check_compiler_optimization_flags c_optimization_flags_var cxx_optimiza
   set(${cxx_optimization_flags_var} "${CMAKE_CXX_WARNING_FLAGS}" PARENT_SCOPE)
 endfunction()
 
+option(BRAINSTools_OPTIMIZE_FOR_HOST
+  "Default the optimization flags to -march=native; the binaries may not run on other CPUs. Set before the first configure."
+  OFF)
+mark_as_advanced(BRAINSTools_OPTIMIZE_FOR_HOST)
+
 if(NOT BRAINSToools_C_OPTIMIZATION_FLAGS OR NOT BRAINSToools_CXX_OPTIMIZATION_FLAGS ) # Only check once if not explicitly set on command line
   #-----------------------------------------------------------------------------
   #Check the set of warning flags the compiler supports
   check_compiler_optimization_flags(C_OPTIMIZATION_FLAGS CXX_OPTIMIZATION_FLAGS)
 endif()
 if(NOT BRAINSToools_C_OPTIMIZATION_FLAGS) #Not set on cmake command line option -DBRAINSToools_C_OPTIMIZATION_FLAGS:STRING=""
-  set(BRAINSToools_C_OPTIMIZATION_FLAGS ${C_OPTIMIZATION_FLAGS} CACHE STRING "ITK C Compiler ABI/Optimization flags, Use '-march=native' to maximize performance, but break portabilitly.")
+  set(BRAINSToools_C_OPTIMIZATION_FLAGS ${C_OPTIMIZATION_FLAGS} CACHE STRING "ITK C Compiler ABI/Optimization flags, see BRAINSTools_OPTIMIZE_FOR_HOST.")
 else()
-  set(BRAINSToools_C_OPTIMIZATION_FLAGS ${BRAINSToools_C_OPTIMIZATION_FLAGS} CACHE STRING "ITK C Compiler ABI/Optimization flags, Use '-march=native' to maximize performance, but break portabilitly.")
+  set(BRAINSToools_C_OPTIMIZATION_FLAGS ${BRAINSToools_C_OPTIMIZATION_FLAGS} CACHE STRING "ITK C Compiler ABI/Optimization flags, see BRAINSTools_OPTIMIZE_FOR_HOST.")
 endif()
 if(NOT BRAINSToools_CXX_OPTIMIZATION_FLAGS) #Not set on cmake command line option -DBRAINSToools_CXX_OPTIMIZATION_FLAGS:STRING=""
-  set(BRAINSToools_CXX_OPTIMIZATION_FLAGS ${CXX_OPTIMIZATION_FLAGS} CACHE STRING "ITK CXX Compiler ABI/Optimization flags, Use '-march=native' to maximize performance, but break portabilitly.")
+  set(BRAINSToools_CXX_OPTIMIZATION_FLAGS ${CXX_OPTIMIZATION_FLAGS} CACHE STRING "ITK CXX Compiler ABI/Optimization flags, see BRAINSTools_OPTIMIZE_FOR_HOST.")
 else()
-  set(BRAINSToools_CXX_OPTIMIZATION_FLAGS ${BRAINSToools_CXX_OPTIMIZATION_FLAGS} CACHE STRING "ITK CXX Compiler ABI/Optimization flags, Use '-march=native' to maximize performance, but break portabilitly.")
+  set(BRAINSToools_CXX_OPTIMIZATION_FLAGS ${BRAINSToools_CXX_OPTIMIZATION_FLAGS} CACHE STRING "ITK CXX Compiler ABI/Optimization flags, see BRAINSTools_OPTIMIZE_FOR_HOST.")
 endif()
 mark_as_advanced(BRAINSToools_CXX_OPTIMIZATION_FLAGS)
 mark_as_advanced(BRAINSToools_C_OPTIMIZATION_FLAGS)
 unset(C_OPTIMIZATION_FLAGS)
 unset(CXX_OPTIMIZATION_FLAGS)
+
+# The SuperBuild forwards the cached CMAKE_<LANG>_FLAGS to every dependency.
+if(NOT Slicer_BUILD_BRAINSTOOLS AND NOT MSVC)
+  foreach(_lang C CXX)
+    string(REPLACE ";" " " _opt_flags "${BRAINSToools_${_lang}_OPTIMIZATION_FLAGS}")
+    string(STRIP "${_opt_flags}" _opt_flags)
+    if(_opt_flags AND NOT "${CMAKE_${_lang}_FLAGS}" MATCHES "-(march|mcpu)=")
+      set(_directory_flags "${CMAKE_${_lang}_FLAGS}")
+      string(STRIP "${_opt_flags} $CACHE{CMAKE_${_lang}_FLAGS}" _cached_flags)
+      set(CMAKE_${_lang}_FLAGS "${_cached_flags}" CACHE STRING "Flags used by the ${_lang} compiler during all build types." FORCE)
+      set(CMAKE_${_lang}_FLAGS "${_opt_flags} ${_directory_flags}")
+    endif()
+  endforeach()
+  unset(_opt_flags)
+  unset(_directory_flags)
+  unset(_cached_flags)
+endif()
 
 option(BUILD_OPTIMIZED "Set compiler flags for native host building." OFF)
 mark_as_advanced(BUILD_OPTIMIZED)

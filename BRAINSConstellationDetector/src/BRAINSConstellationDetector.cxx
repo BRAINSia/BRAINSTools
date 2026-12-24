@@ -37,7 +37,13 @@ main(int argc, char * argv[])
   // There is some multi-threading problem that has EXTREEME performance degredation
   // when numberOfThreads is greater than 4.
   constexpr int max_num_threads = 4;
-  const int hack_max_num_threads = numberOfThreads > 0 ? std::min(max_num_threads, numberOfThreads) : max_num_threads;
+#ifdef __APPLE__
+  constexpr int default_num_threads = 1; // Two or more threads are slower than one on Apple Silicon.
+#else
+  constexpr int default_num_threads = max_num_threads;
+#endif
+  const int hack_max_num_threads =
+    numberOfThreads > 0 ? std::min(max_num_threads, numberOfThreads) : default_num_threads;
   const BRAINSUtils::StackPushITKDefaultNumberOfThreads TempDefaultNumberOfThreadsHolder(hack_max_num_threads);
 
   const std::string Version(BCDVersionString);

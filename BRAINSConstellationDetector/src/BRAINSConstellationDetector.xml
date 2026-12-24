@@ -365,7 +365,7 @@
       <name>numberOfThreads</name>
       <longflag>numberOfThreads</longflag>
       <label>Number Of Threads</label>
-      <description>Explicitly specify the maximum number of threads to use.</description>
+      <description>Explicitly specify the maximum number of threads to use. At most 4 are used. By default, 1 is used on macOS and 4 elsewhere.</description>
       <default>-1</default>
     </integer>
         <image>

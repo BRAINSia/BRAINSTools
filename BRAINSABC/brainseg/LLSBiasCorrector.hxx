@@ -19,8 +19,11 @@
 #ifndef __LLSBiasCorrector_hxx
 #define __LLSBiasCorrector_hxx
 
+#include <algorithm>
 #include <cfloat>
 #include <iostream>
+#include <limits>
+#include <utility>
 
 #include "Log.h"
 #include "StandardizeMaskIntensity.h"
@@ -30,6 +33,8 @@
 #include "ComputeDistributions.h"
 
 #include "tbb/blocked_range2d.h"
+#include "tbb/blocked_range3d.h"
+#include "tbb/parallel_for.h"
 #include "tbb/parallel_reduce.h"
 
 // PROTOTYPE: adopt ITK's Eigen-backed symmetric solver for the per-class
@@ -692,13 +697,12 @@ LLSBiasCorrector<TInputImage, TProbabilityImage>::CorrectImages(const unsigned i
         biasIntensityScaleFactor->Allocate();
         biasIntensityScaleFactor->FillBuffer(0);
 
-        double maxBiasInForegroundMask = std::numeric_limits<double>::min();
-        double minBiasInForegroundMask = std::numeric_limits<double>::max();
-
+        using MinMaxType = std::pair<double, double>;
         const InputImageSizeType outsize = curOutput->GetLargestPossibleRegion().GetSize();
-        tbb::parallel_for(
+        const MinMaxType         biasLimits = tbb::parallel_reduce(
           tbb::blocked_range3d<long>(0, outsize[2], 0, outsize[1], 0, outsize[0]),
-          [=, &maxBiasInForegroundMask, &minBiasInForegroundMask](tbb::blocked_range3d<long> & r) {
+          MinMaxType{ std::numeric_limits<double>::max(), std::numeric_limits<double>::min() },
+          [=](const tbb::blocked_range3d<long> & r, MinMaxType limits) -> MinMaxType {
             for (long kk = r.pages().begin(); kk < r.pages().end(); ++kk)
             {
               for (long jj = r.rows().begin(); jj < r.rows().end(); ++jj)
@@ -749,21 +753,21 @@ LLSBiasCorrector<TInputImage, TProbabilityImage>::CorrectImages(const unsigned i
                   const double multiplicitiveBiasCorrectionFactor = 1.0 / denom;
                   if (maskValue != 0)
                   {
-                    if (multiplicitiveBiasCorrectionFactor > maxBiasInForegroundMask)
-                    {
-                      maxBiasInForegroundMask = multiplicitiveBiasCorrectionFactor;
-                    }
-                    if (multiplicitiveBiasCorrectionFactor < minBiasInForegroundMask)
-                    {
-                      minBiasInForegroundMask = multiplicitiveBiasCorrectionFactor;
-                    }
+                    limits.first = std::min(limits.first, multiplicitiveBiasCorrectionFactor);
+                    limits.second = std::max(limits.second, multiplicitiveBiasCorrectionFactor);
                   }
                   biasIntensityScaleFactor->SetPixel(
                     currOutIndex, static_cast<InternalImagePixelType>(multiplicitiveBiasCorrectionFactor));
                 } // for currOutIndex[0]
               }
             }
+            return limits;
+          },
+          [](const MinMaxType & a, const MinMaxType & b) -> MinMaxType {
+            return { std::min(a.first, b.first), std::max(a.second, b.second) };
           });
+        const double minBiasInForegroundMask = biasLimits.first;
+        const double maxBiasInForegroundMask = biasLimits.second;
         std::cout << "Foreground Mask Bias Correction MIN: " << minBiasInForegroundMask
                   << " MAX: " << maxBiasInForegroundMask << std::endl;
         // Correct image using (clamped) bias field)

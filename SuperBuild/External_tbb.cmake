@@ -22,7 +22,7 @@ if(NOT DEFINED TBB_DIR AND NOT ${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj})
   if(NOT DEFINED git_protocol)
     set(git_protocol "https")
   endif()
-  set(tbb_ver "v2023.2.0")
+  set(tbb_ver "v2023.3.0")
 
   ExternalProject_SetIfNotDefined(
      ${CMAKE_PROJECT_NAME}_${proj}_GIT_REPOSITORY

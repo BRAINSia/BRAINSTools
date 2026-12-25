@@ -11,6 +11,9 @@
 #include "dcmtk/dcmdata/dcrledrg.h"
 #include "itksys/SystemTools.hxx"
 
+#include <algorithm>
+#include <iterator>
+
 const std::string emptyString; // A named empty string
 
 DWIConvert::DWIConvert()
@@ -530,24 +533,86 @@ detectOuputVolumeType(const std::string & outputVolume)
   return outputFileType;
 }
 
+namespace
+{
+bool
+IsInUse(const std::string & fileName, const std::vector<std::string> & fileNamesInUse)
+{
+  // macOS and Windows file systems usually ignore case.
+  const std::string lowerCaseName = itksys::SystemTools::LowerCase(fileName);
+  return std::any_of(fileNamesInUse.cbegin(), fileNamesInUse.cend(), [&lowerCaseName](const std::string & name) {
+    return itksys::SystemTools::LowerCase(name) == lowerCaseName;
+  });
+}
+
+bool
+ConvertInputVolume(const std::string &              targetType,
+                   const std::string &              inputVolume,
+                   const std::vector<std::string> & fileNamesInUse,
+                   std::string &                    targetVolume)
+{
+  DWIConvert dwiConvert;
+  dwiConvert.SetInputFileName(inputVolume);
+
+  if (targetType == dwiConvert.getInputFileType())
+  {
+    targetVolume = inputVolume;
+    return true;
+  }
+
+  std::string suffix;
+  if ("FSL" == targetType)
+  {
+    suffix = "_convert.nii";
+  }
+  else if ("Nrrd" == targetType)
+  {
+    suffix = "_convert.nrrd";
+  }
+  else
+  {
+    std::cout << "Error: the targetType of DWIConvert is not supported. " << std::endl;
+    return false;
+  }
+
+  const std::string baseName = itksys::SystemTools::GetFilenameWithoutExtension(inputVolume);
+  targetVolume = baseName + suffix;
+  for (unsigned int copy = 2; IsInUse(targetVolume, fileNamesInUse); ++copy)
+  {
+    targetVolume = baseName + "_" + std::to_string(copy) + suffix;
+  }
+
+  dwiConvert.SetOutputFileName(targetVolume);
+  if (EXIT_SUCCESS != dwiConvert.read())
+  {
+    std::cout << "Error: read inputVolume failed." << std::endl;
+    return false;
+  }
+  dwiConvert.write(targetVolume);
+  return true;
+}
+} // namespace
+
 bool
 convertInputVolumeVectorToNrrdOrNifti(const std::string &              targetType,
                                       const std::vector<std::string> & inputVolumeVector,
                                       std::vector<std::string> &       targetVolumeVector)
 {
   targetVolumeVector.clear();
-  int nSize = inputVolumeVector.size();
-  for (int i = 0; i < nSize; ++i)
+  for (const std::string & inputVolume : inputVolumeVector)
   {
+    const auto  firstUse = std::find(inputVolumeVector.cbegin(), inputVolumeVector.cend(), inputVolume);
+    const auto  firstUseIndex = static_cast<size_t>(std::distance(inputVolumeVector.cbegin(), firstUse));
     std::string targetVolume;
-    if (convertInputVolumeToNrrdOrNifti(targetType, inputVolumeVector.at(i), targetVolume))
+    if (firstUseIndex < targetVolumeVector.size())
     {
-      targetVolumeVector.push_back(targetVolume);
+      targetVolume = targetVolumeVector[firstUseIndex];
     }
-    else
+    else if (!ConvertInputVolume(targetType, inputVolume, targetVolumeVector, targetVolume))
     {
       return false;
     }
+    targetVolumeVector.push_back(targetVolume);
   }
   return true;
 }
@@ -557,43 +622,5 @@ convertInputVolumeToNrrdOrNifti(const std::string & targetType,
                                 const std::string & inputVolume,
                                 std::string &       targetVolume)
 {
-
-  DWIConvert dwiConvert;
-  dwiConvert.SetInputFileName(inputVolume);
-
-  if (targetType == dwiConvert.getInputFileType())
-  {
-    targetVolume = inputVolume;
-  }
-  else
-  {
-    if ("FSL" == targetType)
-    {
-      targetVolume = itksys::SystemTools::GetFilenameWithoutExtension(inputVolume) + "_convert.nii";
-    }
-    else if ("Nrrd" == targetType)
-    {
-      targetVolume = itksys::SystemTools::GetFilenameWithoutExtension(inputVolume) + "_convert.nrrd";
-    }
-    else
-    {
-      std::cout << "Error: the targetType of DWIConvert is not supported. " << std::endl;
-      return false;
-    }
-
-    dwiConvert.SetOutputFileName(targetVolume);
-    {
-      int result = dwiConvert.read();
-      if (EXIT_SUCCESS == result)
-      {
-        dwiConvert.write(targetVolume);
-      }
-      else
-      {
-        std::cout << "Error: read inputVolume failed." << std::endl;
-        return false;
-      }
-    }
-  }
-  return true;
+  return ConvertInputVolume(targetType, inputVolume, {}, targetVolume);
 }

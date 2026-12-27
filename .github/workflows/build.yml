@@ -58,8 +58,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Too slow, needs data CI does not install, or diverges between compilers; see CMake/CTestCustom.cmake.in.
-  CTEST_EXCLUDE_REGEX: '^(BRAINSABCSmallTest|BRAINSFitTest_RigidRotationNoMasks|BRAINSPosteriorToContinuousClassTest|BRAINSCreateLabelMapFromProbabilityMapsTest|BRAINSFitTest_ScaleTranslationRescaleHeadMasksNoInit)'
+  # Too slow or diverges between compilers; see CMake/CTestCustom.cmake.in.
+  CTEST_EXCLUDE_REGEX: '^(BRAINSABCSmallTest|BRAINSFitTest_RigidRotationNoMasks|BRAINSFitTest_ScaleTranslationRescaleHeadMasksNoInit)'
   # Each of these runs a full landmark detection.
   SANITIZER_EXCLUDE_REGEX: '^(BCDTest|chk_.*BCDTest)'
 
@@ -324,8 +324,9 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ExternalData
-          key: externaldata-v2-${{ hashFiles('**/*.sha512') }}
+          key: externaldata-v3-${{ hashFiles('**/*.sha512') }}
           restore-keys: |
+            externaldata-v3-
             externaldata-v2-
             ExternalData-BRAINSTools-
 
@@ -396,8 +397,8 @@ jobs:
             -DUSE_DWIConvert:BOOL=ON \
             -DUSE_GTRACT:BOOL=ON \
             -DUSE_ImageCalculator:BOOL=ON \
-            -DUSE_ReferenceAtlas:BOOL=OFF \
-            -DUSE_AutoWorkup:BOOL=OFF \
+            -DUSE_ReferenceAtlas:BOOL=ON \
+            -DUSE_AutoWorkup:BOOL=ON \
             -DUSE_BRAINSConstellationDetectorGUI:BOOL=OFF \
             -DUSE_DebugImageViewer:BOOL=OFF \
             -DUSE_BRAINSSuperResolution:BOOL=OFF

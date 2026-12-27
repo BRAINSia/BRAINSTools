@@ -35,18 +35,17 @@ jobs:
         with:
           # Workspace-relative so macOS jobs compute the same cache version; see build.yml.
           path: .ExternalData
-          key: externaldata-v2-${{ hashFiles('**/*.sha512') }}
+          key: externaldata-v3-${{ hashFiles('**/*.sha512') }}
 
       - name: Prefetch every content link
         if: steps.restore.outputs.cache-hit != 'true'
         run: |
-          # ReferenceAtlas is only used with USE_ReferenceAtlas=ON, which CI leaves off.
           python3 Utilities/Maintenance/PrefetchSha512ContentLinks.py \
-            --repo-root . --store .ExternalData --exclude ReferenceAtlas
+            --repo-root . --store .ExternalData
 
       - name: Save ExternalData object store
         if: steps.restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ExternalData
-          key: externaldata-v2-${{ hashFiles('**/*.sha512') }}
+          key: externaldata-v3-${{ hashFiles('**/*.sha512') }}

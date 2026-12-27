@@ -276,7 +276,7 @@ LLSBiasCorrector<TInputImage, TProbabilityImage>::Initialize()
   using IterType = typename std::vector<ProbabilityImageIndexType>::const_iterator;
   {
     // Coordinate scaling and offset parameters
-    vnl_vector_fixed<unsigned long long int, 3> local_XMu = tbb::parallel_reduce(
+    const vnl_vector_fixed<unsigned long long int, 3> local_XMu = tbb::parallel_reduce(
       tbb::blocked_range<IterType>(m_ValidIndicies.begin(), m_ValidIndicies.end(), 1),
 
       vnl_vector_fixed<unsigned long long int, 3>(),
@@ -294,24 +294,6 @@ LLSBiasCorrector<TInputImage, TProbabilityImage>::Initialize()
 
       [](const vnl_vector_fixed<unsigned long long int, 3> & a, const vnl_vector_fixed<unsigned long long int, 3> & b)
         -> vnl_vector_fixed<unsigned long long int, 3> { return a + b; });
-
-    {
-      local_XMu += tbb::parallel_reduce(
-        tbb::blocked_range<IterType>(m_ValidIndicies.begin(), m_ValidIndicies.end(), 1),
-        vnl_vector_fixed<unsigned long long int, 3>(),
-        [=](const tbb::blocked_range<IterType> &        r,
-            vnl_vector_fixed<unsigned long long int, 3> newLocal_XMu) -> vnl_vector_fixed<unsigned long long int, 3> {
-          for (auto currProbIndex = r.begin(); currProbIndex < r.end(); ++currProbIndex)
-          {
-            newLocal_XMu[0] += (*currProbIndex)[0];
-            newLocal_XMu[1] += (*currProbIndex)[1];
-            newLocal_XMu[2] += (*currProbIndex)[2];
-          }
-          return newLocal_XMu;
-        },
-        [](const vnl_vector_fixed<unsigned long long int, 3> & a, const vnl_vector_fixed<unsigned long long int, 3> & b)
-          -> vnl_vector_fixed<unsigned long long int, 3> { return a + b; });
-    }
     const double invNumEquations = 1.0 / static_cast<double>(numEquations);
     m_XMu[0] = static_cast<double>(local_XMu[0]) * invNumEquations;
     m_XMu[1] = static_cast<double>(local_XMu[1]) * invNumEquations;

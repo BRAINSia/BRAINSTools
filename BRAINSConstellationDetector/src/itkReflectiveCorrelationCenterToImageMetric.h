@@ -25,6 +25,8 @@
 #ifndef __itkReflectiveCorrelationCenterToImageMetric_h
 #define __itkReflectiveCorrelationCenterToImageMetric_h
 
+#include <algorithm>
+
 #include "itkPoint.h"
 #include "itkIdentityTransform.h"
 
@@ -58,6 +60,7 @@ public:
   using OptimizerType = TOptimizerType;
   using OptimizerPointer = typename OptimizerType::Pointer;
   using CompensatedSummationType = itk::CompensatedSummation<double>;
+  using MetricImageType = itk::Image<float, 3>;
 
   Rigid3DCenterReflectorFunctor()
     : m_params()
@@ -299,7 +302,7 @@ public:
   GetTransformToMSP() const
   {
     // Here we try to make MSP plane as the mid slice of the output image voxel lattice
-    SImageType::Pointer image = GetResampledImageToOutputBox(this->m_params);
+    SImageType::Pointer image = this->m_ResamplerReferenceImage;
     // it should be the msp location
     SImageType::PointType physCenter = GetImageCenterPhysicalPoint(image);
 
@@ -329,10 +332,11 @@ public:
     }
 
     {
-      SImageType::PixelType dummyLow = 0;
+      SImageType::PixelType low = 0;
       SImageType::PixelType dummyHigh = 0;
       // Find threshold below which image is considered background.
-      m_BackgroundValue = setLowHigh<SImageType>(RefImage, dummyLow, dummyHigh, 0.1F);
+      m_BackgroundValue = setLowHigh<SImageType>(RefImage, low, dummyHigh, 0.1F);
+      m_BackgroundRampWidth = static_cast<double>(m_BackgroundValue) - low;
     }
 
 #ifdef USE_DEBUGGIN_IMAGES
@@ -433,7 +437,7 @@ public:
   }
 
   /* -- */
-  SImageType::Pointer
+  MetricImageType::Pointer
   GetResampledImageToOutputBox(const ParametersType & params) const
   {
     /*
@@ -453,21 +457,21 @@ public:
   double
   CenterImageReflection_crossCorrelation(const ParametersType & params) const
   {
-    SImageType::Pointer internalResampledForReflectiveComputationImage = GetResampledImageToOutputBox(params);
+    MetricImageType::Pointer internalResampledForReflectiveComputationImage = GetResampledImageToOutputBox(params);
 
     /*
      * Compute the reflective correlation
      */
-    int                  N = 0;
     SImageType::SizeType rasterResampleSize =
       internalResampledForReflectiveComputationImage->GetLargestPossibleRegion().GetSize();
     const SImageType::SizeType::SizeValueType xMaxIndexResampleSize = rasterResampleSize[0] - 1;
     rasterResampleSize[0] /= 2; // Only need to do 1/2 in the x direction;
     SImageType::RegionType rasterRegion(
       internalResampledForReflectiveComputationImage->GetLargestPossibleRegion().GetIndex(), rasterResampleSize);
-    itk::ImageRegionConstIteratorWithIndex<SImageType> halfIt(internalResampledForReflectiveComputationImage,
-                                                              rasterRegion);
+    itk::ImageRegionConstIteratorWithIndex<MetricImageType> halfIt(internalResampledForReflectiveComputationImage,
+                                                                   rasterRegion);
 
+    CompensatedSummationType CS_sumWeights;
     CompensatedSummationType CS_sumVoxelValuesQR;
     CompensatedSummationType CS_sumSquaredVoxelValuesReflected;
     CompensatedSummationType CS_sumVoxelValuesReflected;
@@ -478,41 +482,44 @@ public:
     {
       // NOTE:  Only need to compute left half of space because of reflection.
       const double _f = halfIt.Get();
-      if (_f < this->m_BackgroundValue) // don't worry about background
-                                        // voxels.
+      const double weight_f = this->ForegroundWeight(_f);
+      if (weight_f == 0.0)
       {
         continue;
       }
       SImageType::IndexType ReflectedIndex = halfIt.GetIndex();
       ReflectedIndex[0] = xMaxIndexResampleSize - ReflectedIndex[0];
       const double g = internalResampledForReflectiveComputationImage->GetPixel(ReflectedIndex);
-      if (g < this->m_BackgroundValue) // don't worry about background voxels.
+      const double weight = weight_f * this->ForegroundWeight(g);
+      if (weight == 0.0)
       {
         continue;
       }
-      CS_sumVoxelValuesQR += _f * g;
-      CS_sumSquaredVoxelValuesReflected += g * g;
-      CS_sumVoxelValuesReflected += g;
-      CS_sumSquaredVoxelValues += _f * _f;
-      CS_sumVoxelValues += _f;
-      ++N;
+      CS_sumWeights += weight;
+      CS_sumVoxelValuesQR += weight * _f * g;
+      CS_sumSquaredVoxelValuesReflected += weight * g * g;
+      CS_sumVoxelValuesReflected += weight * g;
+      CS_sumSquaredVoxelValues += weight * _f * _f;
+      CS_sumVoxelValues += weight * _f;
     }
-    double sumVoxelValuesQR = CS_sumVoxelValuesQR.GetSum();
-    double sumSquaredVoxelValuesReflected = CS_sumSquaredVoxelValuesReflected.GetSum();
-    double sumVoxelValuesReflected = CS_sumVoxelValuesReflected.GetSum();
-    double sumSquaredVoxelValues = CS_sumSquaredVoxelValues.GetSum();
-    double sumVoxelValues = CS_sumVoxelValues.GetSum();
+    const double sumWeights = CS_sumWeights.GetSum();
+    double       sumVoxelValuesQR = CS_sumVoxelValuesQR.GetSum();
+    double       sumSquaredVoxelValuesReflected = CS_sumSquaredVoxelValuesReflected.GetSum();
+    double       sumVoxelValuesReflected = CS_sumVoxelValuesReflected.GetSum();
+    double       sumSquaredVoxelValues = CS_sumSquaredVoxelValues.GetSum();
+    double       sumVoxelValues = CS_sumVoxelValues.GetSum();
 
     // ///////////////////////////////////////////////
-    if (N == 0 || ((sumSquaredVoxelValues - sumVoxelValues * sumVoxelValues / N) *
-                   (sumSquaredVoxelValuesReflected - sumVoxelValuesReflected * sumVoxelValuesReflected / N)) == 0.0)
+    if (sumWeights == 0.0 ||
+        ((sumSquaredVoxelValues - sumVoxelValues * sumVoxelValues / sumWeights) *
+         (sumSquaredVoxelValuesReflected - sumVoxelValuesReflected * sumVoxelValuesReflected / sumWeights)) == 0.0)
     {
       return 0.0;
     }
     const double cc =
-      ((sumVoxelValuesQR - sumVoxelValuesReflected * sumVoxelValues / N) /
-       std::sqrt((sumSquaredVoxelValues - sumVoxelValues * sumVoxelValues / N) *
-                 (sumSquaredVoxelValuesReflected - sumVoxelValuesReflected * sumVoxelValuesReflected / N)));
+      ((sumVoxelValuesQR - sumVoxelValuesReflected * sumVoxelValues / sumWeights) /
+       std::sqrt((sumSquaredVoxelValues - sumVoxelValues * sumVoxelValues / sumWeights) *
+                 (sumSquaredVoxelValuesReflected - sumVoxelValuesReflected * sumVoxelValuesReflected / sumWeights)));
     return cc;
   }
 
@@ -561,6 +568,18 @@ public:
   }
 
 private:
+  // A hard cutoff lets voxels drop in and out of the sums, so round-off alone decides where the optimizer stops.
+  double
+  ForegroundWeight(const double value) const
+  {
+    if (this->m_BackgroundRampWidth <= 0.0)
+    {
+      return (value < this->m_BackgroundValue) ? 0.0 : 1.0;
+    }
+    const double t = std::clamp((value - this->m_BackgroundValue) / this->m_BackgroundRampWidth + 0.5, 0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+  }
+
   const SImageType::PointType &
   GetCenterOfHeadMass() const
   {
@@ -571,7 +590,7 @@ private:
     return this->m_CenterOfHeadMass;
   }
 
-  using ResampleFilterType = itk::ResampleImageFilter<SImageType, SImageType>;
+  using ResampleFilterType = itk::ResampleImageFilter<SImageType, MetricImageType>;
 
   ParametersType                  m_params{};
   SImageType::Pointer             m_OriginalImage{};
@@ -579,6 +598,7 @@ private:
   SImageType::PointType           m_CenterOfHeadMass{};
   bool                            m_CenterOfHeadMassIsSet{ false };
   SImageType::PixelType           m_BackgroundValue{ 0 };
+  double                          m_BackgroundRampWidth{ 0.0 };
   OptimizerPointer                m_Optimizer{};
   bool                            m_DoPowell{ true };
   LinearInterpolatorType::Pointer m_imInterp{};

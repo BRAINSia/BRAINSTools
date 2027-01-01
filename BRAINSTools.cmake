@@ -68,14 +68,10 @@ if(USE_BRAINSABC)
   if( NOT USE_AutoWorkup )
      message(FATAL_ERROR "BRAINSABC requires USE_AutoWorkup to be ON: ${USE_BRAINSABC} != ${USE_AutoWorkup}")
   endif()
-  if( APPLE )
-    set( TBB_MIN_VERSION "2019.1") ## Actually 2019.0.11002 is needed for when OSX MIN version < 10.12
-  else()
-    set( TBB_MIN_VERSION "2017.0")
-  endif()
+  include(BRAINSToolsTBBMinimumVersion)
   # TBBConfig's imported targets link Threads::Threads without finding it.
   find_package(Threads REQUIRED)
-  find_package(TBB ${TBB_MIN_VERSION} REQUIRED
+  find_package(TBB ${BRAINSTools_TBB_MINIMUM_VERSION} REQUIRED
 #               COMPONENTS tbb tbbmalloc
                NO_MODULE PATHS ${TBB_DIR} )
 #message(FATAL_ERROR "${TBB_DIR}")

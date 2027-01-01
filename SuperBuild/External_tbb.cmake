@@ -9,7 +9,9 @@ ExternalProject_Include_Dependencies(${proj} PROJECT_VAR proj DEPENDS_VAR ${proj
 
 if(${CMAKE_PROJECT_NAME}_USE_SYSTEM_${proj})
   unset(TBB_DIR CACHE)
-  find_package(TBB v2021.2.0 COMPONENTS ${${CMAKE_PROJECT_NAME}_TBB_COMPONENTS} REQUIRED NO_MODULE)
+  include(BRAINSToolsTBBMinimumVersion)
+  find_package(Threads REQUIRED)
+  find_package(TBB ${BRAINSTools_TBB_MINIMUM_VERSION} REQUIRED NO_MODULE)
 endif()
 
 # Sanity checks
